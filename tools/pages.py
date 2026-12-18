@@ -168,6 +168,13 @@ H = [
 ]
 BY = {h['slug']: h for h in H}
 
+# home data for the top-page popup (index.html reads this)
+import json
+open(OUT + 'assets/homes-data.js', 'w', encoding='utf-8').write(
+    '/* tools/pages.py が自動で作るファイルです。直接編集しないでください */\nwindow.HB_HOMES = '
+    + json.dumps([{k: h[k] for k in ('slug', 'name', 'area', 'place', 'sex', 'img', 'access', 'feats', 'rent', 'total')} for h in H], ensure_ascii=False, indent=1)
+    + ';\nwindow.HB_COMMON_FEE = ' + json.dumps(COMMON_FEE, ensure_ascii=False) + ';\n')
+
 # vacancy data file (staff edit this)
 open(OUT + 'assets/vacancy.js', 'w', encoding='utf-8').write('''/*
   空き状況データ（ここを書き換えるだけで、一覧・各ホームのページに反映されます）

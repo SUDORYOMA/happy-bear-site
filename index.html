@@ -41,6 +41,39 @@ details[open] summary svg{transform:rotate(180deg)}
 .drawer-panel a{display:block;padding:14px 8px;border-bottom:1px dashed #E3D6C8;color:#4A3A30;text-decoration:none;font-weight:700}
 .form-msg{display:none;margin:0;padding:12px 14px;border-radius:14px;background:#E6F4F5;color:#1D6168;font-size:14px}
 .form-msg.show{display:block}
+/* ホーム紹介ポップアップ */
+.hm{position:fixed;inset:0;z-index:60;background:rgba(74,58,48,.55);display:none;align-items:center;justify-content:center;padding:12px;font-family:'Zen Maru Gothic',sans-serif;color:#4A3A30}
+.hm *,.hm{box-sizing:border-box}
+.hm.open{display:flex}
+.hm-box{position:relative;width:100%;max-width:560px;height:min(92vh,760px);background:#FFFDF8;border-radius:26px;display:flex;flex-direction:column;box-shadow:0 12px 40px rgba(74,58,48,.3)}
+.hm-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px 8px 18px;border-bottom:1px dashed #E3D6C8;flex:0 0 auto}
+.hm-count{font-size:13px;font-weight:700;color:#6E5545}
+.hm-hint{font-size:12px;color:#7A6556}
+.hm-close{width:44px;height:44px;border:none;border-radius:50%;background:#FBE3EC;color:#B4466F;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.hm-track{flex:1 1 auto;min-height:0;border-radius:0 0 26px 26px;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.hm-track::-webkit-scrollbar{display:none}
+.hm-slide{flex:0 0 100%;width:100%;scroll-snap-align:center;scroll-snap-stop:always;overflow-y:auto;padding:16px 18px 20px}
+.hm-slide img.hm-photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;display:block}
+.hm-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;font-size:12px}
+.hm-tags span{padding:2px 10px;border-radius:999px}
+.hm-name{margin:4px 0 4px;font-size:24px;font-weight:900;line-height:1.4}
+.hm-access{margin:0;font-size:14px}
+.hm-vac{display:flex;align-items:center;gap:10px;margin:12px 0 0;font-size:13px;color:#6E5545}
+.hm-badge{display:inline-flex;align-items:center;gap:6px;font-weight:900;border-radius:999px;padding:4px 14px;font-size:14px}
+.hm-badge::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.v-open{background:#E3EFD6;color:#2F6B1E}.v-full{background:#EFE9E3;color:#6E5545}.v-ask{background:#FFF1D6;color:#85631A}
+.hm-feats{list-style:none;margin:14px 0 0;padding:0;font-size:14px}
+.hm-feats li{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed #E3D6C8}
+.hm-feats img{width:22px;height:auto;flex:0 0 22px;margin-top:4px}
+.hm-fee{display:flex;justify-content:space-between;gap:12px;margin-top:14px;background:#F7F1EA;border-radius:16px;padding:12px 16px;font-size:14px}
+.hm-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.hm-acts a{flex:1 1 150px;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;font-weight:700;text-decoration:none}
+.hm-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border:none;border-radius:50%;background:rgba(255,255,255,.95);color:#6E5545;box-shadow:0 4px 12px rgba(74,58,48,.25);cursor:pointer;display:none;align-items:center;justify-content:center}
+.hm-arrow[disabled]{opacity:.3;cursor:default}
+.hm-prev{left:-58px}.hm-next{right:-58px}
+@media (min-width:768px){.hm-arrow{display:flex}}
+@media (max-width:700px){.hm-arrow{display:none!important}}
+body.hm-lock{overflow:hidden}
 </style>
 </head>
 <body>
@@ -437,6 +470,91 @@ details[open] summary svg{transform:rotate(180deg)}
 <a href="#contact">お問い合わせ</a>
 </nav>
 </div>
+<div class="hm" id="hm" role="dialog" aria-modal="true" aria-labelledby="hm-count" aria-hidden="true">
+<div class="hm-box">
+<div class="hm-head">
+<div><div class="hm-count" id="hm-count" aria-live="polite"></div><div class="hm-hint">横にスワイプすると、となりのホームへ</div></div>
+<button type="button" class="hm-close" id="hm-close" aria-label="閉じる"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<div class="hm-track" id="hm-track"></div>
+<button type="button" class="hm-arrow hm-prev" id="hm-prev" aria-label="前のホーム"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+<button type="button" class="hm-arrow hm-next" id="hm-next" aria-label="次のホーム"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+</div>
+</div>
+<script src="assets/vacancy.js"></script>
+<script src="assets/homes-data.js"></script>
+<script>
+(function(){
+  var H=window.HB_HOMES||[],V=window.HB_VACANCY||{homes:{}},FEE=window.HB_COMMON_FEE||[];
+  var BY={};H.forEach(function(h){BY[h.slug]=h;});
+  var L={open:['空きあり','v-open'],full:['満室','v-full'],ask:['お問い合わせください','v-ask']};
+  var m=document.getElementById('hm'),track=document.getElementById('hm-track'),cnt=document.getElementById('hm-count');
+  var prev=document.getElementById('hm-prev'),next=document.getElementById('hm-next'),closeB=document.getElementById('hm-close');
+  var list=[],cur=0,lastFocus=null;
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function slide(h){
+    var st=L[V.homes[h.slug]]||L.ask;
+    var f=h.feats.slice(0,4).map(function(x){return '<li><img src="assets/img/head_brown.png" alt="">'+esc(x)+'</li>';}).join('');
+    var fee=h.rent?'<div class="hm-fee"><span style="font-weight:700;white-space:nowrap">家賃</span><span style="text-align:right">'+esc(h.rent)+'<br><span style="font-size:12px;color:#6E5545">食費・日用品費・水道光熱費を含む合計 '+esc(h.total)+'</span></span></div>':'<div class="hm-fee"><span style="font-weight:700;white-space:nowrap">ご利用料金</span><span>お問い合わせください</span></div>';
+    var sexC=h.sex==='女性'?'background:#FBE3EC;color:#B4466F':'background:#E6F4F5;color:#23727A';
+    return '<section class="hm-slide" aria-label="'+esc(h.name)+'">'+
+      '<img class="hm-photo" src="assets/img/'+esc(h.img)+'" alt="'+esc(h.name)+'の外観">'+
+      '<div class="hm-tags"><span style="'+sexC+'">'+esc(h.sex)+'向け</span><span style="background:#F3ECE4;color:#6E5545">'+esc(h.place)+'</span><span style="background:#F3ECE4;color:#6E5545">定員4名</span></div>'+
+      '<h3 class="hm-name">'+esc(h.name)+'</h3>'+
+      '<p class="hm-access">'+esc(h.access)+'</p>'+
+      '<div class="hm-vac">空き状況<span class="hm-badge '+st[1]+'">'+st[0]+'</span></div>'+
+      '<ul class="hm-feats">'+f+'</ul>'+fee+
+      '<div class="hm-acts"><a href="#contact" data-hm-close style="background:#B4466F;color:#fff">見学・入居のご相談</a><a href="tel:0367899339" style="background:#fff;color:#23727A;border:2px solid #23727A">電話する</a></div>'+
+      '<p style="margin:12px 0 0;text-align:center;font-size:13px"><a href="homes/'+esc(h.slug)+'.html">このホームのくわしい情報</a></p>'+
+      '</section>';
+  }
+  function upd(){
+    cnt.textContent=(cur+1)+' / '+list.length+'　'+list[cur].name;
+    prev.disabled=cur===0;next.disabled=cur===list.length-1;
+    [].forEach.call(track.children,function(el,k){if(k===cur)el.removeAttribute('inert');else el.setAttribute('inert','');});
+  }
+  function go(i,smooth){
+    cur=Math.max(0,Math.min(list.length-1,i));
+    track.scrollTo({left:cur*track.clientWidth,behavior:smooth?'smooth':'instant'});
+    upd();
+  }
+  function openAt(slug){
+    var cards=[].slice.call(document.querySelectorAll('.homes [data-area]')).filter(function(c){return c.style.display!=='none';});
+    list=cards.map(function(c){return BY[c.getAttribute('data-slug')];}).filter(Boolean);
+    track.innerHTML=list.map(slide).join('');
+    lastFocus=document.activeElement;
+    m.classList.add('open');m.setAttribute('aria-hidden','false');document.body.classList.add('hm-lock');
+    var i=0;list.forEach(function(h,k){if(h.slug===slug)i=k;});
+    go(i,false);closeB.focus();
+  }
+  function closeM(){
+    m.classList.remove('open');m.setAttribute('aria-hidden','true');document.body.classList.remove('hm-lock');
+    if(lastFocus)lastFocus.focus();
+  }
+  document.querySelectorAll('.homes [data-area]').forEach(function(c){
+    var slug=(c.getAttribute('href').match(/homes\/([^\/]+)\.html/)||[])[1];
+    c.setAttribute('data-slug',slug);
+    c.addEventListener('click',function(e){
+      if(!BY[slug]||e.ctrlKey||e.metaKey||e.shiftKey||e.button!==0)return;
+      e.preventDefault();openAt(slug);
+    });
+  });
+  var t;
+  track.addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(function(){var i=Math.round(track.scrollLeft/track.clientWidth);if(i!==cur){cur=i;upd();}},60);});
+  prev.addEventListener('click',function(){go(cur-1,true);});
+  next.addEventListener('click',function(){go(cur+1,true);});
+  closeB.addEventListener('click',closeM);
+  m.addEventListener('click',function(e){if(e.target===m)closeM();if(e.target.closest('[data-hm-close]'))closeM();});
+  document.addEventListener('keydown',function(e){
+    if(!m.classList.contains('open'))return;
+    if(e.key==='Escape')closeM();
+    else if(e.key==='ArrowRight')go(cur+1,true);
+    else if(e.key==='ArrowLeft')go(cur-1,true);
+    else if(e.key==='Tab'){var f=m.querySelectorAll('button:not([disabled]),a[href]'),vis=[].filter.call(f,function(x){return x.offsetParent!==null;});if(!vis.length)return;var a=vis[0],z=vis[vis.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}
+  });
+  window.addEventListener('resize',function(){if(m.classList.contains('open'))go(cur,false);});
+})();
+</script>
 <script>
 (function(){
   var tabs=document.querySelectorAll('[data-area-tab]');

@@ -19,6 +19,7 @@ NPO法人ハッピーベア（板橋区・豊島区の障害者グループホ�
 | 各ホーム詳細（10件） | homes/*.html | tools/pages.py で生成 |
 | お知らせ一覧・記事 | blog.html, blog/*.html | tools/pages.py で生成 |
 | 会社情報 | company.html | tools/pages.py で生成 |
+| トップのホームポップアップ用データ | assets/homes-data.js | tools/pages.py で生成（トップでホーム写真を押すと開き、横スワイプで次のホームへ） |
 | 空き状況データ | assets/vacancy.js | 直接編集（"open"/"full"/"ask" と updated） |
 
 tools/pages.py を変えたら `python3 tools/pages.py` で再生成（上の生成対象と vacancy.js を上書きするので、vacancy.js を手で変えた後は注意）。
