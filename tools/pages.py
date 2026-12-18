@@ -51,7 +51,7 @@ ICON_TEL = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="
 def page(path, title, desc, body, extra_js=''):
     depth = path.count('/')
     p = '../' * depth
-    nav = [('index.html#whatis', 'グループホームとは'), ('homes.html', 'ホーム紹介・空き状況'), ('blog.html', 'ブログ'),
+    nav = [('index.html#whatis', 'グループホームとは'), ('homes.html', 'ホーム紹介・空き状況'), ('blog.html', 'お知らせ'),
            ('recruit.html', '求人情報'), ('company.html', '会社情報')]
     pcnav = ''.join(f'<a href="{p}{h}" style="color: #4A3A30; text-decoration: none">{t}</a>' for h, t in nav)
     drawer = ''.join(f'<a href="{p}{h}">{t}</a>' for h, t in [('index.html', 'トップ')] + nav + [('index.html#contact', 'お問い合わせ')])
@@ -133,10 +133,6 @@ H = [
       access='都営三田線「蓮根駅」徒歩10分／コンビニまで徒歩3分', sewa='男性', build='戸建',
       feats=['広々としたリビングと対面キッチン', '屋根付きベランダで雨の日も洗濯できる', '玄関わきの庭でガーデニングができる', 'ベッド・エアコン備え付け', '屋根付きの駐輪スペースあり'],
       rent='45,000円〜', total='90,000円〜'),
- dict(slug='hokuyou', name='北陽寮', area='hasune', place='板橋区 蓮根', sex='女性', img='h_hokuyo.jpg', opened='2012年4月',
-      access='都営三田線「蓮根駅」徒歩5分／コンビニまで徒歩4分', sewa='女性', build='アパート（2DK×2部屋）',
-      feats=['2DKの部屋が2つで1つのホーム', '和室4.5畳・洋室6畳', '2人で使える冷蔵庫あり', 'ウォーターサーバーあり', '駐輪スペースあり'],
-      rent='34,000円 または 40,000円', total='79,000円 または 85,000円'),
  dict(slug='subaru', name='ケアホーム昴', area='hasune', place='板橋区 蓮根', sex='男性', img='h_subaru.jpg', opened='2012年4月',
       access='都営三田線「蓮根駅」徒歩5分／コンビニまで徒歩4分', sewa='女性', build='アパート（2DK×2部屋）',
       feats=['2DKの部屋が2つで1つのホーム', '両室に冷蔵庫、テレビなど必要な家電がそろう', '家具の配置は自由', '休日は野球観戦や買い物に出かけることも', '駐輪スペースあり'],
@@ -214,7 +210,7 @@ body = f'''<section style="position: relative; overflow: hidden; background: #FF
 <nav aria-label="パンくず" style="font-size: 12px; margin-bottom: 8px"><a href="index.html">トップ</a> ／ ホーム紹介・空き状況</nav>
 <p class="eyebrow">HOMES &amp; VACANCY</p>
 <h1 class="h1">ホーム紹介・空き状況</h1>
-<p style="margin: 0; max-width: 620px">板橋区・豊島区に11のホームがあります。各ホームの定員は4名。ホームを選ぶと、くわしい情報と空き状況が見られます。</p>
+<p style="margin: 0; max-width: 620px">板橋区・豊島区に10のホームがあります。各ホームの定員は4名。ホームを選ぶと、くわしい情報と空き状況が見られます。</p>
 </div></section>
 <section style="padding: 20px 0 0"><div class="wrap">
 <div style="background: #fff; border: 2px dashed #E886AE; border-radius: 22px; padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; justify-content: space-between">
@@ -228,7 +224,7 @@ body = f'''<section style="position: relative; overflow: hidden; background: #FF
 <div style="background: #F7F1EA; border-radius: 22px; padding: 18px 20px; font-size: 14px">
 <b>ご利用料金のめやす（月額）</b>：家賃 34,000〜55,000円＋食費・日用品費・水道光熱費（あわせて約45,000円）。要件を満たすと家賃補助10,000円があります。各ホームのページで詳しい金額をご確認ください。
 </div></div></section>'''
-page('homes.html', 'ホーム紹介・空き状況', '板橋区・豊島区にあるハッピーベアのグループホーム11ヶ所の紹介と、現在の空き状況です。', body)
+page('homes.html', 'ホーム紹介・空き状況', '板橋区・豊島区にあるハッピーベアのグループホーム10ヶ所の紹介と、現在の空き状況です。', body)
 
 # ---------------- homes/<slug>.html ----------------
 for h in H:
@@ -293,10 +289,10 @@ POST_DATE = '2026.12.14'
 body = f"""<section style="position: relative; overflow: hidden; background: #FCE5D8; padding: 32px 0 64px">
 <img src="assets/img/head_blue.png" alt="" style="position: absolute; right: 16px; bottom: 0; width: 100px; height: auto">
 <div class="wrap">
-<nav aria-label="パンくず" style="font-size: 12px; margin-bottom: 8px"><a href="index.html">トップ</a> ／ ブログ・お知らせ</nav>
-<p class="eyebrow" style="color: #A24E25">BLOG &amp; NEWS</p>
-<h1 class="h1">ブログ・お知らせ</h1>
-<p style="margin: 0">ホームでの毎日や行事、お知らせをお届けします。</p>
+<nav aria-label="パンくず" style="font-size: 12px; margin-bottom: 8px"><a href="index.html">トップ</a> ／ お知らせ</nav>
+<p class="eyebrow" style="color: #A24E25">NEWS</p>
+<h1 class="h1">お知らせ</h1>
+<p style="margin: 0">ハッピーベアからのお知らせです。</p>
 </div></section>
 <section class="sec"><div class="wrap" style="max-width: 860px">
 <a class="card" href="blog/renewal.html" style="display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: stretch">
@@ -306,12 +302,12 @@ body = f"""<section style="position: relative; overflow: hidden; background: #FC
 <div style="font-size: 13px; color: #6E5545; line-height: 1.6; margin-top: 2px">スマートフォンでも見やすいデザインになりました。</div></div>
 </a>
 </div></section>"""
-page('blog.html', 'ブログ・お知らせ', 'NPO法人ハッピーベアのブログ・お知らせ。', body)
+page('blog.html', 'お知らせ', 'NPO法人ハッピーベアからのお知らせ。', body)
 
 p = '../'
 body = f"""<section style="background: #FCE5D8; padding: 24px 0 32px">
 <div class="wrap" style="max-width: 760px">
-<nav aria-label="パンくず" style="font-size: 12px; margin-bottom: 10px"><a href="{p}index.html">トップ</a> ／ <a href="{p}blog.html">ブログ・お知らせ</a> ／ {POST_TITLE}</nav>
+<nav aria-label="パンくず" style="font-size: 12px; margin-bottom: 10px"><a href="{p}index.html">トップ</a> ／ <a href="{p}blog.html">お知らせ</a> ／ {POST_TITLE}</nav>
 <div style="display: flex; gap: 8px; align-items: center; font-size: 13px"><span style="color: #6E5545">{POST_DATE}</span><span class="tag" style="background: #FFF1D6; color: #85631A">お知らせ</span></div>
 <h1 class="h1">{POST_TITLE}</h1>
 </div></section>
@@ -325,8 +321,8 @@ body = f"""<section style="background: #FCE5D8; padding: 24px 0 32px">
 <li><a href="{p}recruit.html">求人情報</a></li>
 <li><a href="{p}company.html">会社情報（法人概要・沿革）</a></li>
 </ul>
-<p>今後もホームでの毎日のようすや行事、お知らせをこちらでお届けしていきます。これからもどうぞよろしくお願いいたします。</p>
-<p style="text-align: center; margin-top: 32px"><a class="btn btn-line" href="{p}blog.html">ブログ一覧へ戻る</a></p>
+<p>今後もお知らせをこちらでお届けしていきます。これからもどうぞよろしくお願いいたします。</p>
+<p style="text-align: center; margin-top: 32px"><a class="btn btn-line" href="{p}blog.html">お知らせ一覧へ戻る</a></p>
 </div></article>"""
 page('blog/renewal.html', POST_TITLE, 'NPO法人ハッピーベアのホームページをリニューアルしました。', body)
 
@@ -334,7 +330,7 @@ page('blog/renewal.html', POST_TITLE, 'NPO法人ハッピーベアのホーム�
 gai = [('法人名', 'NPO法人ハッピーベア（特定非営利活動法人）'), ('設立', '2011年9月'), ('所在地', '〒174-0046 東京都板橋区蓮根'),
        ('電話（事務局）', '<a href="tel:0367899339">03-6789-9339</a>'), ('FAX（事務局）', '03-6735-4856'),
        ('事業内容', '共同生活援助事業（グループホーム）<br>相談支援事業（はすね相談支援センター／2024年4月〜）'),
-       ('事業所', 'グループホーム 11ヶ所（板橋区 9・豊島区 2）'),
+       ('事業所', 'グループホーム 10ヶ所（板橋区 8・豊島区 2）'),
        ('目的', '知的障害のある方が地域で安心して暮らせるよう、人間性を尊重した生活支援・自立促進・地域生活支援を行い、福祉の増進に寄与すること')]
 rows = ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in gai)
 hist = [('2011年9月', '法人格を取得'), ('2012年2月', '「ちは家」開所'), ('2012年4月', 'NPO法人木の実の会から独立し、複数のホームを引き継ぐ'),
@@ -361,9 +357,6 @@ body = f'''<section style="position: relative; overflow: hidden; background: #E6
 <h2 class="h2" style="text-align: center">沿革</h2>
 <ol style="list-style: none; margin: 0 0 0 10px; padding: 0 0 0 0; border-left: 3px solid #F6D3DF">{tl}</ol>
 <p style="margin: 6px 0 0; font-size: 13px; color: #6E5545">これからも、新しいホームの開所を計画しています。</p>
-</div></section>
-<section class="sec"><div class="wrap" style="text-align: center">
-<a class="btn btn-pink" href="index.html#about">理念・理事長あいさつを見る</a>
 </div></section>'''
 page('company.html', '会社情報（法人概要・沿革）', 'NPO法人ハッピーベアの法人概要と沿革。2011年設立、板橋区・豊島区でグループホームを運営しています。', body)
 print('pages ok')

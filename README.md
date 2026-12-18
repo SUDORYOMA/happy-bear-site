@@ -6,8 +6,8 @@
 |---|---|
 | トップ | `index.html` |
 | ホーム紹介・空き状況 | `homes.html` |
-| 各ホーム詳細（11件） | `homes/*.html` |
-| ブログ・お知らせ | `blog.html` |
+| 各ホーム詳細（10件） | `homes/*.html` |
+| お知らせ | `blog.html` |
 | 求人情報 | `recruit.html` |
 | 会社情報（法人概要・沿革） | `company.html` |
 

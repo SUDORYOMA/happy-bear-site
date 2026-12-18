@@ -7,7 +7,6 @@ window.HB_VACANCY = {
   homes: {
     "bearhouse": "full",   // ベアーハウス
     "bearhouse-2": "full",   // 第2ベアーハウス
-    "hokuyou": "full",   // 北陽寮
     "subaru": "full",   // ケアホーム昴
     "nanahoshi": "full",   // グループホーム七星
     "shion": "full",   // グループホーム志おん
