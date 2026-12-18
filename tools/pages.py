@@ -51,7 +51,7 @@ ICON_TEL = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="
 def page(path, title, desc, body, extra_js=''):
     depth = path.count('/')
     p = '../' * depth
-    nav = [('index.html#whatis', 'グループホームとは'), ('homes.html', 'ホーム紹介・空き状況'), ('blog.html', 'お知らせ'),
+    nav = [('index.html#whatis', 'グループホームとは'), ('index.html#homes', 'ホーム紹介'), ('blog.html', 'お知らせ'),
            ('recruit.html', '求人情報'), ('company.html', '会社情報')]
     pcnav = ''.join(f'<a href="{p}{h}" style="color: #4A3A30; text-decoration: none">{t}</a>' for h, t in nav)
     drawer = ''.join(f'<a href="{p}{h}">{t}</a>' for h, t in [('index.html', 'トップ')] + nav + [('index.html#contact', 'お問い合わせ')])
@@ -204,34 +204,6 @@ def home_card(h, p=''):
 </a>'''
 
 
-# ---------------- homes.html ----------------
-sections = ''
-for aid, alabel in AREAS:
-    hs = [h for h in H if h['area'] == aid]
-    sections += f'''<section id="{aid}" class="sec" style="padding-top: 28px; padding-bottom: 8px">
-<div class="wrap"><h2 class="h2" style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 24px; border-radius: 6px; background: #E886AE"></span>{alabel}<span style="font-size: 14px; color: #6E5545">（{len(hs)}ホーム）</span></h2>
-<div class="grid">{"".join(home_card(h) for h in hs)}</div></div></section>'''
-body = f'''<section style="position: relative; overflow: hidden; background: #FFF6D9; padding: 32px 0 64px">
-<img src="assets/img/head_pink.png" alt="" style="position: absolute; right: 16px; bottom: 0; width: 110px; height: auto">
-<div class="wrap">
-<nav aria-label="パンくず" style="font-size: 12px; margin-bottom: 8px"><a href="index.html">トップ</a> ／ ホーム紹介・空き状況</nav>
-<p class="eyebrow">HOMES &amp; VACANCY</p>
-<h1 class="h1">ホーム紹介・空き状況</h1>
-<p style="margin: 0; max-width: 620px">板橋区・豊島区に10のホームがあります。各ホームの定員は4名。ホームを選ぶと、くわしい情報と空き状況が見られます。</p>
-</div></section>
-<section style="padding: 20px 0 0"><div class="wrap">
-<div style="background: #fff; border: 2px dashed #E886AE; border-radius: 22px; padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 8px 20px; align-items: center; justify-content: space-between">
-<div><b>空き状況</b>　<span style="font-size: 13px; color: #6E5545">更新日：<span data-vacancy-updated></span></span><br><span style="font-size: 13px">空きが出たら随時更新します。入居をお考えの方は、空き待ちのご相談もお気軽にどうぞ。</span></div>
-<a class="btn btn-pink" href="index.html#contact">見学・入居のご相談</a>
-</div>
-<div class="tabs" style="margin-top: 18px" aria-label="エリアへ移動">{"".join(f'<a href="#{a}" style="flex: 0 0 auto; padding: 10px 16px; border-radius: 999px; background: #fff; border: 2px solid #E3D6C8; color: #6E5545; text-decoration: none; font-weight: 700; font-size: 14px">{l}</a>' for a, l in AREAS)}</div>
-</div></section>
-{sections}
-<section class="sec"><div class="wrap">
-<div style="background: #F7F1EA; border-radius: 22px; padding: 18px 20px; font-size: 14px">
-<b>ご利用料金のめやす（月額）</b>：家賃 34,000〜55,000円＋食費・日用品費・水道光熱費（あわせて約45,000円）。要件を満たすと家賃補助10,000円があります。各ホームのページで詳しい金額をご確認ください。
-</div></div></section>'''
-page('homes.html', 'ホーム紹介・空き状況', '板橋区・豊島区にあるハッピーベアのグループホーム10ヶ所の紹介と、現在の空き状況です。', body)
 
 # ---------------- homes/<slug>.html ----------------
 for h in H:
@@ -246,7 +218,7 @@ for h in H:
     others = [o for o in H if o['area'] == h['area'] and o['slug'] != h['slug']][:4]
     body = f'''<section style="background: #FFF6D9; padding: 20px 0 36px">
 <div class="wrap">
-<nav aria-label="パンくず" style="font-size: 12px; margin-bottom: 14px"><a href="{p}index.html">トップ</a> ／ <a href="{p}homes.html">ホーム紹介・空き状況</a> ／ {h["name"]}</nav>
+<nav aria-label="パンくず" style="font-size: 12px; margin-bottom: 14px"><a href="{p}index.html">トップ</a> ／ <a href="{p}index.html#homes">ホーム紹介</a> ／ {h["name"]}</nav>
 <div class="g2" style="align-items: center">
 <img src="{p}assets/img/{h["img"]}" alt="{h["name"]}の外観" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 24px; box-shadow: 0 6px 18px rgba(158,132,115,0.2)">
 <div>
@@ -286,7 +258,7 @@ for h in H:
 <section class="sec"><div class="wrap">
 <h2 class="h2">同じエリアのホーム</h2>
 <div class="grid">{"".join(home_card(o, p) for o in others) or '<p>このエリアのホームは1つです。</p>'}</div>
-<p style="text-align: center; margin: 24px 0 0"><a class="btn btn-line" href="{p}homes.html">ホーム一覧・空き状況へ戻る</a></p>
+<p style="text-align: center; margin: 24px 0 0"><a class="btn btn-line" href="{p}index.html#homes">ホーム紹介へ戻る</a></p>
 </div></section>'''
     page(f'homes/{h["slug"]}.html', f'{h["name"]}（{h["place"]}）', f'{h["name"]}（{h["place"]}・{h["sex"]}向け・定員4名）の詳細情報と空き状況。{h["access"]}', body)
 
@@ -323,7 +295,7 @@ body = f"""<section style="background: #FCE5D8; padding: 24px 0 32px">
 <p>いつもNPO法人ハッピーベアをご覧いただき、ありがとうございます。</p>
 <p>このたび、ホームページをリニューアルしました。スマートフォンでも見やすいデザインになり、次の情報をより探しやすくしました。</p>
 <ul style="padding-left: 1.4em">
-<li><a href="{p}homes.html">ホーム紹介・空き状況</a>（各ホームのくわしい情報と空き状況）</li>
+<li><a href="{p}index.html#homes">ホーム紹介</a>（各ホームのくわしい情報）</li>
 <li><a href="{p}index.html#whatis">グループホームってなあに？</a></li>
 <li><a href="{p}recruit.html">求人情報</a></li>
 <li><a href="{p}company.html">会社情報（法人概要・沿革）</a></li>

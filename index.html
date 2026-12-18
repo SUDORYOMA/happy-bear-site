@@ -90,7 +90,7 @@ body.hm-lock{overflow:hidden}
 <nav class="pc" style="gap: 22px; align-items: center; font-size: 14px; font-weight: 700">
 <a href="#whatis" style="color: #4A3A30; text-decoration: none">グループホームとは</a>
 <a href="#support" style="color: #4A3A30; text-decoration: none">支援の特徴</a>
-<a href="homes.html" style="color: #4A3A30; text-decoration: none">ホーム・空き状況</a>
+<a href="#homes" style="color: #4A3A30; text-decoration: none">ホーム紹介</a>
 <a href="#price" style="color: #4A3A30; text-decoration: none">ご利用料金</a>
 <a href="recruit.html" style="color: #4A3A30; text-decoration: none">求人情報</a>
 <a href="company.html" style="color: #4A3A30; text-decoration: none">会社情報</a>
@@ -118,7 +118,7 @@ body.hm-lock{overflow:hidden}
 <h1 style="margin: 0; font-size: clamp(36px, 9vw, 60px); line-height: 1.3; font-weight: 900; letter-spacing: 0.02em">「おかえり」が<br>ある場所。</h1>
 <p style="margin: 18px 0 0; font-size: 16px">知的に障害のある方が、地域で安心して暮らせるアットホームな住まい。職員が「おかえり」と迎え、毎日の暮らしをそばで支えます。</p>
 <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px">
-<a href="homes.html" style="flex: 1 1 160px; text-align: center; background: #B4466F; color: #fff; text-decoration: none; font-weight: 700; padding: 14px 18px; border-radius: 999px">現在の空き状況</a>
+<a href="#contact" data-inquiry="vacancy" style="flex: 1 1 210px; white-space: nowrap; text-align: center; background: #B4466F; color: #fff; text-decoration: none; font-weight: 700; padding: 14px 18px; border-radius: 999px">空き状況を問い合わせる</a>
 <a href="#contact" style="flex: 1 1 160px; text-align: center; background: #fff; color: #B4466F; border: 2px solid #B4466F; text-decoration: none; font-weight: 700; padding: 12px 18px; border-radius: 999px">見学・ご相談</a>
 </div>
 </div>
@@ -322,8 +322,8 @@ body.hm-lock{overflow:hidden}
 </div>
 <div id="vacancy" style="position: relative; margin-top: 64px; background: #fff; border: 2px dashed #E886AE; border-radius: 24px; padding: 22px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between">
 <img src="assets/img/head_pink.png" alt="" style="position: absolute; right: 28px; top: -45px; width: 92px; height: auto">
-<div style="flex: 1 1 260px"><div style="font-size: 18px; font-weight: 900">現在の空き状況</div><p style="margin: 4px 0 0; font-size: 14px">最新の空室情報はこちらから。見学も随時受け付けています。</p></div>
-<a href="homes.html" style="flex: 0 1 220px; text-align: center; background: #B4466F; color: #fff; text-decoration: none; font-weight: 700; padding: 14px 18px; border-radius: 999px">空き状況を見る</a>
+<div style="flex: 1 1 260px"><div style="font-size: 18px; font-weight: 900">空き状況を問い合わせる</div><p style="margin: 4px 0 0; font-size: 14px">空き状況は、お電話またはフォームからお気軽にお問い合わせください。見学も随時受け付けています。</p></div>
+<a href="#contact" data-inquiry="vacancy" style="flex: 0 1 220px; text-align: center; background: #B4466F; color: #fff; text-decoration: none; font-weight: 700; padding: 14px 18px; border-radius: 999px">お問い合わせへ</a>
 </div>
 </div>
 </section>
@@ -419,7 +419,7 @@ body.hm-lock{overflow:hidden}
 <form id="form" action="#" method="post" style="position: relative; background: #fff; border-radius: 24px; padding: 24px 20px; display: grid; gap: 18px">
 <img src="assets/img/head_blue.png" alt="" style="position: absolute; right: 24px; top: -40px; width: 82px; height: auto">
 <label style="display: block; font-size: 14px; font-weight: 700">お問い合わせの種類<span style="margin-left: 6px; font-size: 11px; background: #B4466F; color: #fff; padding: 1px 8px; border-radius: 999px">必須</span>
-<select style="display: block; width: 100%; margin-top: 6px; min-height: 48px; padding: 12px 14px; border: 2px solid #EBDCCD; border-radius: 14px; background: #fff; font-family: inherit; font-size: 16px; color: #4A3A30"><option>見学・入居のご相談</option><option>空き状況について</option><option>求人について</option><option>その他</option></select></label>
+<select id="inquiry-type" style="display: block; width: 100%; margin-top: 6px; min-height: 48px; padding: 12px 14px; border: 2px solid #EBDCCD; border-radius: 14px; background: #fff; font-family: inherit; font-size: 16px; color: #4A3A30"><option value="visit">見学・入居のご相談</option><option value="vacancy">空き状況のお問い合わせ</option><option value="recruit">求人について</option><option value="other">その他</option></select></label>
 <div class="g2" style="gap: 18px">
 <label style="display: block; font-size: 14px; font-weight: 700">お名前<span style="margin-left: 6px; font-size: 11px; background: #B4466F; color: #fff; padding: 1px 8px; border-radius: 999px">必須</span><input type="text" placeholder="例）板橋 花子" style="display: block; width: 100%; margin-top: 6px; min-height: 48px; padding: 12px 14px; border: 2px solid #EBDCCD; border-radius: 14px; background: #fff; font-family: inherit; font-size: 16px; color: #4A3A30"></label>
 <label style="display: block; font-size: 14px; font-weight: 700">ふりがな<input type="text" placeholder="例）いたばし はなこ" style="display: block; width: 100%; margin-top: 6px; min-height: 48px; padding: 12px 14px; border: 2px solid #EBDCCD; border-radius: 14px; background: #fff; font-family: inherit; font-size: 16px; color: #4A3A30"></label>
@@ -444,7 +444,7 @@ body.hm-lock{overflow:hidden}
 <div style="line-height: 1.5"><div style="font-weight: 900">NPO法人ハッピーベア</div><div style="font-size: 12px">共同生活援助事業・相談支援事業</div></div>
 </div>
 <nav aria-label="フッター" style="display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px">
-<a href="#homes" style="color: #fff">事業所紹介</a><a href="homes.html" style="color: #fff">空き状況</a><a href="recruit.html" style="color: #fff">求人情報</a><a href="blog.html" style="color: #fff">お知らせ</a><a href="company.html" style="color: #fff">会社情報</a><a href="#contact" style="color: #fff">お問い合わせ</a>
+<a href="#homes" style="color: #fff">事業所紹介</a><a href="recruit.html" style="color: #fff">求人情報</a><a href="blog.html" style="color: #fff">お知らせ</a><a href="company.html" style="color: #fff">会社情報</a><a href="#contact" style="color: #fff">お問い合わせ</a>
 </nav>
 </div>
 <p class="wrap" style="margin: 20px auto 0; font-size: 11px; opacity: 0.85">Copyright © NPO法人ハッピーベア All Rights Reserved.</p>
@@ -462,7 +462,6 @@ body.hm-lock{overflow:hidden}
 <a href="#whatis">グループホームってなあに？</a>
 <a href="#support">支援の特徴</a>
 <a href="#homes">ホーム紹介</a>
-<a href="homes.html">空き状況</a>
 <a href="blog.html">お知らせ</a>
 <a href="#price">ご利用料金</a>
 <a href="recruit.html">求人情報</a>
@@ -572,6 +571,9 @@ body.hm-lock{overflow:hidden}
   if(open)open.addEventListener('click',function(){setD(true);});
   if(close)close.addEventListener('click',function(){setD(false);});
   d.addEventListener('click',function(e){if(e.target===d||e.target.tagName==='A')setD(false);});
+  var sel=document.getElementById('inquiry-type');
+  document.addEventListener('click',function(e){var a=e.target.closest('[data-inquiry]');if(a&&sel)sel.value=a.getAttribute('data-inquiry');});
+  if(sel&&/[?&]inquiry=vacancy/.test(location.search))sel.value='vacancy';
   var f=document.getElementById('form');
   if(f)f.addEventListener('submit',function(e){e.preventDefault();document.getElementById('form-msg').classList.add('show');});
 })();
