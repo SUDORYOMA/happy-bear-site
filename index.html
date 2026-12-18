@@ -58,10 +58,7 @@ details[open] summary svg{transform:rotate(180deg)}
 .hm-tags span{padding:2px 10px;border-radius:999px}
 .hm-name{margin:4px 0 4px;font-size:24px;font-weight:900;line-height:1.4}
 .hm-access{margin:0;font-size:14px}
-.hm-vac{display:flex;align-items:center;gap:10px;margin:12px 0 0;font-size:13px;color:#6E5545}
-.hm-badge{display:inline-flex;align-items:center;gap:6px;font-weight:900;border-radius:999px;padding:4px 14px;font-size:14px}
-.hm-badge::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
-.v-open{background:#E3EFD6;color:#2F6B1E}.v-full{background:#EFE9E3;color:#6E5545}.v-ask{background:#FFF1D6;color:#85631A}
+.hm-ask{display:inline-flex;align-items:center;gap:6px;margin:12px 0 0;padding:8px 16px;border-radius:999px;background:#FFF1D6;color:#85631A;font-size:14px;font-weight:700;text-decoration:none}.hm-ask:hover{color:#6B4F12;background:#FCE7BF}
 .hm-feats{list-style:none;margin:14px 0 0;padding:0;font-size:14px}
 .hm-feats li{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed #E3D6C8}
 .hm-feats img{width:22px;height:auto;flex:0 0 22px;margin-top:4px}
@@ -480,19 +477,16 @@ body.hm-lock{overflow:hidden}
 <button type="button" class="hm-arrow hm-next" id="hm-next" aria-label="次のホーム"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
 </div>
 </div>
-<script src="assets/vacancy.js"></script>
 <script src="assets/homes-data.js"></script>
 <script>
 (function(){
-  var H=window.HB_HOMES||[],V=window.HB_VACANCY||{homes:{}},FEE=window.HB_COMMON_FEE||[];
+  var H=window.HB_HOMES||[];
   var BY={};H.forEach(function(h){BY[h.slug]=h;});
-  var L={open:['空きあり','v-open'],full:['満室','v-full'],ask:['お問い合わせください','v-ask']};
   var m=document.getElementById('hm'),track=document.getElementById('hm-track'),cnt=document.getElementById('hm-count');
   var prev=document.getElementById('hm-prev'),next=document.getElementById('hm-next'),closeB=document.getElementById('hm-close');
   var list=[],cur=0,lastFocus=null;
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function slide(h){
-    var st=L[V.homes[h.slug]]||L.ask;
     var f=h.feats.slice(0,4).map(function(x){return '<li><img src="assets/img/head_brown.png" alt="">'+esc(x)+'</li>';}).join('');
     var fee=h.rent?'<div class="hm-fee"><span style="font-weight:700;white-space:nowrap">家賃</span><span style="text-align:right">'+esc(h.rent)+'<br><span style="font-size:12px;color:#6E5545">食費・日用品費・水道光熱費を含む合計 '+esc(h.total)+'</span></span></div>':'<div class="hm-fee"><span style="font-weight:700;white-space:nowrap">ご利用料金</span><span>お問い合わせください</span></div>';
     var sexC=h.sex==='女性'?'background:#FBE3EC;color:#B4466F':'background:#E6F4F5;color:#23727A';
@@ -501,7 +495,7 @@ body.hm-lock{overflow:hidden}
       '<div class="hm-tags"><span style="'+sexC+'">'+esc(h.sex)+'向け</span><span style="background:#F3ECE4;color:#6E5545">'+esc(h.place)+'</span><span style="background:#F3ECE4;color:#6E5545">定員4名</span></div>'+
       '<h3 class="hm-name">'+esc(h.name)+'</h3>'+
       '<p class="hm-access">'+esc(h.access)+'</p>'+
-      '<div class="hm-vac">空き状況<span class="hm-badge '+st[1]+'">'+st[0]+'</span></div>'+
+      '<a class="hm-ask" href="#contact" data-inquiry="vacancy" data-hm-close>空き状況を問い合わせる<span aria-hidden="true">→</span></a>'+
       '<ul class="hm-feats">'+f+'</ul>'+fee+
       '<div class="hm-acts"><a href="#contact" data-hm-close style="background:#B4466F;color:#fff">見学・入居のご相談</a><a href="tel:0367899339" style="background:#fff;color:#23727A;border:2px solid #23727A">電話する</a></div>'+
       '<p style="margin:12px 0 0;text-align:center;font-size:13px"><a href="homes/'+esc(h.slug)+'.html">このホームのくわしい情報</a></p>'+
