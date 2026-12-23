@@ -71,6 +71,8 @@ details[open] summary svg{transform:rotate(180deg)}
 @media (min-width:768px){.hm-arrow{display:flex}}
 @media (max-width:700px){.hm-arrow{display:none!important}}
 body.hm-lock{overflow:hidden}
+.meal-show{position:relative;aspect-ratio:8/5;border-radius:24px;overflow:hidden;box-shadow:0 6px 18px rgba(158,132,115,0.18);background:#F3ECE4}.meal-show img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease}.meal-show img.on{opacity:1}.meal-dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px}.meal-dots span{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:0 0 2px rgba(0,0,0,.3)}.meal-dots span.on{background:#fff;width:20px;border-radius:4px}@media (prefers-reduced-motion:reduce){.meal-show img{transition:none}}
+.vac{display:inline-flex;align-items:center;gap:5px;margin-top:6px;font-size:12px;font-weight:900;border-radius:999px;padding:2px 10px;white-space:nowrap}.vac:empty{display:none}.vac::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}.vac.v-open{background:#E3EFD6;color:#2F6B1E}.vac.v-full{background:#EFE9E3;color:#6E5545}.vac.v-ask{background:#FFF1D6;color:#85631A}
 </style>
 </head>
 <body>
@@ -90,7 +92,7 @@ body.hm-lock{overflow:hidden}
 <a href="#homes" style="color: #4A3A30; text-decoration: none">ホーム紹介</a>
 <a href="#price" style="color: #4A3A30; text-decoration: none">ご利用料金</a>
 <a href="recruit.html" style="color: #4A3A30; text-decoration: none">求人情報</a>
-<a href="company.html" style="color: #4A3A30; text-decoration: none">会社情報</a>
+<a href="company.html" style="color: #4A3A30; text-decoration: none">法人情報</a>
 <a href="#contact" style="background: #B4466F; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 999px">お問い合わせ</a>
 </nav>
 <div class="sp" style="display: flex; gap: 6px">
@@ -128,7 +130,7 @@ body.hm-lock{overflow:hidden}
 <section aria-label="数字で見るハッピーベア" style="background: #fff; padding: 0 0 8px">
 <div class="wrap" style="display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; transform: translateY(-24px)">
 <div style="background: #fff; border-radius: 20px; padding: 16px 8px; text-align: center; box-shadow: 0 6px 20px rgba(158,132,115,0.18)"><div style="font-size: 12px; color: #7A6556">設立</div><div style="font-size: 24px; font-weight: 900; color: #B4466F; line-height: 1.3">2011<span style="font-size: 13px">年</span></div></div>
-<div style="background: #fff; border-radius: 20px; padding: 16px 8px; text-align: center; box-shadow: 0 6px 20px rgba(158,132,115,0.18)"><div style="font-size: 12px; color: #7A6556">グループホーム</div><div style="font-size: 24px; font-weight: 900; color: #23727A; line-height: 1.3">10<span style="font-size: 13px">軒</span></div></div>
+<div style="background: #fff; border-radius: 20px; padding: 16px 8px; text-align: center; box-shadow: 0 6px 20px rgba(158,132,115,0.18)"><div style="font-size: 12px; color: #7A6556">グループホーム</div><div style="font-size: 24px; font-weight: 900; color: #23727A; line-height: 1.3">10<span style="font-size: 13px">ヵ所</span></div></div>
 <div style="background: #fff; border-radius: 20px; padding: 16px 8px; text-align: center; box-shadow: 0 6px 20px rgba(158,132,115,0.18)"><div style="font-size: 12px; color: #7A6556">1ホームの定員</div><div style="font-size: 24px; font-weight: 900; color: #8A6E5C; line-height: 1.3">4<span style="font-size: 13px">名</span></div></div>
 </div>
 </section>
@@ -140,7 +142,7 @@ body.hm-lock{overflow:hidden}
 <a href="blog.html" style="font-size: 14px; font-weight: 700">一覧を見る →</a>
 </div>
 <ul style="list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px dashed #E3D6C8">
-<li style="border-bottom: 1px dashed #E3D6C8; padding: 14px 0"><a href="blog/renewal.html" style="color: #4A3A30; text-decoration: none; display: block"><span style="font-size: 13px; color: #7A6556">2026.12.14</span><span style="margin-left: 8px; font-size: 11px; background: #FBE3EC; color: #B4466F; padding: 2px 8px; border-radius: 999px">お知らせ</span><br>ホームページをリニューアルしました。</a></li>
+<li style="border-bottom: 1px dashed #E3D6C8; padding: 14px 0"><a href="blog/renewal.html" style="color: #4A3A30; text-decoration: none; display: block"><span style="font-size: 13px; color: #7A6556">2027.1.1</span><span style="margin-left: 8px; font-size: 11px; background: #FBE3EC; color: #B4466F; padding: 2px 8px; border-radius: 999px">お知らせ</span><br>ホームページをリニューアルしました。</a></li>
 </ul>
 </div>
 </section>
@@ -150,7 +152,7 @@ body.hm-lock{overflow:hidden}
 <div class="wrap">
 <p style="margin: 0; text-align: center; font-size: 13px; font-weight: 700; color: #A24E25; letter-spacing: 0.1em">GROUP HOME</p>
 <h2 id="whatis-h" style="margin: 4px 0 10px; text-align: center; font-size: 26px; font-weight: 900">グループホームってなあに？</h2>
-<div style="display: flex; justify-content: center"><img src="assets/img/bears_back.png" alt="" style="width: 90px; height: auto"></div>
+<div style="display: flex; justify-content: center"><img src="assets/img/bears.png" alt="" style="width: 120px; height: auto"></div>
 <p style="margin: 10px auto 18px; max-width: 640px; font-size: 15px">障害のある方が、職員のサポートを受けながら、地域の中で少人数で共同生活をする住まいです。障害者総合支援法では「共同生活援助」というサービスです。ひとりで抱えこまずにすむこと、暮らしの不安が軽くなることが期待されています。</p>
 <div class="g2" style="gap: 10px; align-items: start">
 <details style="background: #fff; border-radius: 18px">
@@ -159,11 +161,11 @@ body.hm-lock{overflow:hidden}
 </details>
 <details style="background: #fff; border-radius: 18px">
 <summary style="display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 14px; cursor: pointer; list-style: none"><span aria-hidden="true" style="flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; background: #4FA9B1; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 900">Q</span><span style="flex: 1 1 auto; font-size: 15px; font-weight: 900; color: #1D6168; line-height: 1.5">どんなサポートがあるの？</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1D6168" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-<p style="margin: 0; padding: 0 16px 14px 52px; font-size: 14px">主に夜間や休日に、世話人などの職員が相談にのったり、食事・入浴などの暮らしのお手伝いをします。日中はお仕事や作業所へ通う方が多いです。</p>
+<p style="margin: 0; padding: 0 16px 14px 52px; font-size: 14px">ご利用者に食事・入浴などの暮らしのお手伝いをします。また、ご利用者の相談にのったりも行います。日中はお仕事や作業所へ通う方が多いです。</p>
 </details>
 <details style="background: #fff; border-radius: 18px">
 <summary style="display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 14px; cursor: pointer; list-style: none"><span aria-hidden="true" style="flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; background: #A08674; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 900">Q</span><span style="flex: 1 1 auto; font-size: 15px; font-weight: 900; color: #6E5545; line-height: 1.5">どんな人が利用できるの？</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6E5545" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-<p style="margin: 0; padding: 0 16px 14px 52px; font-size: 14px">障害のある方が対象です（身体障害の方は年齢などの条件があります）。利用には、お住まいの区市町村での手続きが必要です。</p>
+<p style="margin: 0; padding: 0 16px 14px 52px; font-size: 14px">主に知的障害のある方が対象です。利用には、お住まいの区市町村での手続きが必要です。</p>
 </details>
 <details style="background: #fff; border-radius: 18px">
 <summary style="display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 14px; cursor: pointer; list-style: none"><span aria-hidden="true" style="flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%; background: #D9A93A; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 900">Q</span><span style="flex: 1 1 auto; font-size: 15px; font-weight: 900; color: #85631A; line-height: 1.5">費用はどれくらい？</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#85631A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
@@ -184,19 +186,28 @@ body.hm-lock{overflow:hidden}
 <p style="margin: 0 auto 24px; text-align: center; font-size: 14px; max-width: 560px">「自分でできることは自分でやろう、少しずつできるようになろう」。できることはお願いし、難しいところを職員が支えます。</p>
 <div class="g4">
 <div style="background: #E3EFD6; border-radius: 22px; padding: 18px 16px"><div style="font-size: 17px; font-weight: 900; color: #3F6B2A">自立支援</div><p style="margin: 6px 0 0; font-size: 13px; line-height: 1.7">居室の整理や掃除、洗濯、皿洗いなど。必要に応じて職員が見守り・介助します。</p></div>
-<div style="background: #FCE5D8; border-radius: 22px; padding: 18px 16px"><div style="font-size: 17px; font-weight: 900; color: #A24E25">食事</div><p style="margin: 6px 0 0; font-size: 13px; line-height: 1.7">平日の朝食・夕食は世話人の手作り。一人ひとりの生活時間に合わせて提供します。</p></div>
+<div style="background: #FCE5D8; border-radius: 22px; padding: 18px 16px"><div style="font-size: 17px; font-weight: 900; color: #A24E25">食事</div><p style="margin: 6px 0 0; font-size: 13px; line-height: 1.7">平日の朝食・夕食は世話人の手作り（一部土日・祝日もあり）。一人ひとりの生活時間に合わせて提供します。</p></div>
 <div style="background: #FFF6D9; border-radius: 22px; padding: 18px 16px"><div style="font-size: 17px; font-weight: 900; color: #85631A">金銭管理</div><p style="margin: 6px 0 0; font-size: 13px; line-height: 1.7">ご希望の方は契約のうえ、通帳のお預かりやお小遣いのお渡しを行います。</p></div>
-<div style="background: #E6F4F5; border-radius: 22px; padding: 18px 16px"><div style="font-size: 17px; font-weight: 900; color: #23727A">健康管理</div><p style="margin: 6px 0 0; font-size: 13px; line-height: 1.7">看護師が定期的に巡回しバイタル測定や健康相談。通院の手配・同行も。</p></div>
+<div style="background: #E6F4F5; border-radius: 22px; padding: 18px 16px"><div style="font-size: 17px; font-weight: 900; color: #23727A">健康管理</div><p style="margin: 6px 0 0; font-size: 13px; line-height: 1.7">看護師が定期的に巡回しバイタル測定や健康相談。通院の手配・同行も行います。</p></div>
 </div>
 <div class="g2" style="margin-top: 24px; align-items: center">
-<img src="assets/img/meal.jpg" alt="世話人が手作りした食事" style="width: 100%; aspect-ratio: 8 / 5; object-fit: cover; border-radius: 24px; box-shadow: 0 6px 18px rgba(158,132,115,0.18)">
+<div class="meal-show" role="group" aria-roledescription="スライドショー" aria-label="世話人が手作りした食事の写真">
+<img src="assets/img/meal1.jpg" alt="世話人が手作りした食事（1枚目）" class="on">
+<img src="assets/img/meal2.jpg" alt="世話人が手作りした食事（2枚目）" loading="lazy">
+<img src="assets/img/meal3.jpg" alt="世話人が手作りした食事（3枚目）" loading="lazy">
+<img src="assets/img/meal4.jpg" alt="世話人が手作りした食事（4枚目）" loading="lazy">
+<img src="assets/img/meal5.jpg" alt="世話人が手作りした食事（5枚目）" loading="lazy">
+<img src="assets/img/meal6.jpg" alt="世話人が手作りした食事（6枚目）" loading="lazy">
+<img src="assets/img/meal7.jpg" alt="世話人が手作りした食事（7枚目）" loading="lazy">
+<div class="meal-dots" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+</div>
 <div style="position: relative; background: #FBE3EC; border-radius: 24px; padding: 22px">
 <img src="assets/img/bear_brown.png" alt="" style="position: absolute; right: 14px; top: -34px; width: 50px; height: auto; transform: rotate(8deg)">
-<p style="margin: 0 0 10px; font-weight: 900; color: #B4466F">職員が大切にしている「3つの関」</p>
+<p style="margin: 0 0 10px; font-weight: 900; color: #B4466F">職員が大切にしている「３つの心構え」</p>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; text-align: center">
 <div style="background: #fff; border-radius: 16px; padding: 12px 4px"><div style="font-size: 22px; font-weight: 900; color: #B4466F">関心</div><div style="font-size: 11px; line-height: 1.5">興味・関心を持つ</div></div>
 <div style="background: #fff; border-radius: 16px; padding: 12px 4px"><div style="font-size: 22px; font-weight: 900; color: #23727A">観察</div><div style="font-size: 11px; line-height: 1.5">言動をよく見る</div></div>
-<div style="background: #fff; border-radius: 16px; padding: 12px 4px"><div style="font-size: 22px; font-weight: 900; color: #6E5545">関係</div><div style="font-size: 11px; line-height: 1.5">土台となる関係を作る</div></div>
+<div style="background: #fff; border-radius: 16px; padding: 12px 4px"><div style="font-size: 22px; font-weight: 900; color: #6E5545">関係</div><div style="font-size: 11px; line-height: 1.5">関係を構築する</div></div>
 </div>
 </div>
 </div>
@@ -207,7 +218,7 @@ body.hm-lock{overflow:hidden}
 <div class="wrap">
 <img src="assets/img/head_pink.png" alt="" style="display: block; width: 46px; height: auto; margin: 0 auto 2px">
 <p style="margin: 0; text-align: center; font-size: 13px; font-weight: 700; color: #23727A; letter-spacing: 0.1em">HOMES</p>
-<h2 id="homes-h" style="margin: 4px 0 8px; text-align: center; font-size: 26px; font-weight: 900">ホーム紹介</h2>
+<h2 id="homes-h" style="margin: 4px 0 8px; text-align: center; font-size: 26px; font-weight: 900">各グループホームの紹介</h2>
 <p style="margin: 0 0 20px; text-align: center; font-size: 14px">駅・バス停が近く、静かな住宅街。各ホームの定員は4名、職員は担当制です。</p>
 <div role="tablist" aria-label="エリアで絞り込む" style="display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 18px">
 <button type="button" role="tab" data-area-tab="all" aria-selected="true" style="flex: 0 0 auto; min-height: 44px; padding: 0 18px; border-radius: 999px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; background: #6E5545; color: #fff; border: 2px solid #6E5545">すべて（10）</button>
@@ -224,6 +235,7 @@ body.hm-lock{overflow:hidden}
 <span style="background: #E6F4F5; color: #23727A; padding: 2px 8px; border-radius: 999px">男性向け</span>
 <span style="background: #F3ECE4; color: #6E5545; padding: 2px 8px; border-radius: 999px">板橋区 蓮根</span>
 </div>
+<span class="vac" data-vacancy="bearhouse"></span>
 </div>
 </a>
 <a href="homes/bearhouse-2.html" data-area="hasune" style="display: block; background: #fff; border-radius: 20px; overflow: hidden; text-decoration: none; color: #4A3A30; box-shadow: 0 4px 14px rgba(158,132,115,0.12)">
@@ -234,6 +246,7 @@ body.hm-lock{overflow:hidden}
 <span style="background: #E6F4F5; color: #23727A; padding: 2px 8px; border-radius: 999px">男性向け</span>
 <span style="background: #F3ECE4; color: #6E5545; padding: 2px 8px; border-radius: 999px">板橋区 蓮根</span>
 </div>
+<span class="vac" data-vacancy="bearhouse-2"></span>
 </div>
 </a>
 <a href="homes/subaru.html" data-area="hasune" style="display: block; background: #fff; border-radius: 20px; overflow: hidden; text-decoration: none; color: #4A3A30; box-shadow: 0 4px 14px rgba(158,132,115,0.12)">
@@ -244,6 +257,7 @@ body.hm-lock{overflow:hidden}
 <span style="background: #E6F4F5; color: #23727A; padding: 2px 8px; border-radius: 999px">男性向け</span>
 <span style="background: #F3ECE4; color: #6E5545; padding: 2px 8px; border-radius: 999px">板橋区 蓮根</span>
 </div>
+<span class="vac" data-vacancy="subaru"></span>
 </div>
 </a>
 <a href="homes/nanahoshi.html" data-area="hasune" style="display: block; background: #fff; border-radius: 20px; overflow: hidden; text-decoration: none; color: #4A3A30; box-shadow: 0 4px 14px rgba(158,132,115,0.12)">
@@ -254,6 +268,7 @@ body.hm-lock{overflow:hidden}
 <span style="background: #E6F4F5; color: #23727A; padding: 2px 8px; border-radius: 999px">男性向け</span>
 <span style="background: #F3ECE4; color: #6E5545; padding: 2px 8px; border-radius: 999px">板橋区 蓮根</span>
 </div>
+<span class="vac" data-vacancy="nanahoshi"></span>
 </div>
 </a>
 <a href="homes/shion.html" data-area="hasune" style="display: block; background: #fff; border-radius: 20px; overflow: hidden; text-decoration: none; color: #4A3A30; box-shadow: 0 4px 14px rgba(158,132,115,0.12)">
@@ -264,6 +279,7 @@ body.hm-lock{overflow:hidden}
 <span style="background: #E6F4F5; color: #23727A; padding: 2px 8px; border-radius: 999px">男性向け</span>
 <span style="background: #F3ECE4; color: #6E5545; padding: 2px 8px; border-radius: 999px">板橋区 蓮根</span>
 </div>
+<span class="vac" data-vacancy="shion"></span>
 </div>
 </a>
 <a href="homes/ten.html" data-area="hasune" style="display: block; background: #fff; border-radius: 20px; overflow: hidden; text-decoration: none; color: #4A3A30; box-shadow: 0 4px 14px rgba(158,132,115,0.12)">
@@ -274,16 +290,7 @@ body.hm-lock{overflow:hidden}
 <span style="background: #E6F4F5; color: #23727A; padding: 2px 8px; border-radius: 999px">男性向け</span>
 <span style="background: #F3ECE4; color: #6E5545; padding: 2px 8px; border-radius: 999px">板橋区 志村</span>
 </div>
-</div>
-</a>
-<a href="homes/maplehome.html" data-area="minami" style="display: block; background: #fff; border-radius: 20px; overflow: hidden; text-decoration: none; color: #4A3A30; box-shadow: 0 4px 14px rgba(158,132,115,0.12)">
-<img src="assets/img/h_maple.jpg" alt="メープルホームの外観" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">
-<div style="padding: 10px 12px 14px">
-<div style="font-size: 15px; font-weight: 900; line-height: 1.4">メープルホーム</div>
-<div style="display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; font-size: 11px">
-<span style="background: #FBE3EC; color: #B4466F; padding: 2px 8px; border-radius: 999px">女性向け</span>
-<span style="background: #F3ECE4; color: #6E5545; padding: 2px 8px; border-radius: 999px">板橋区 南町</span>
-</div>
+<span class="vac" data-vacancy="ten"></span>
 </div>
 </a>
 <a href="homes/shiinoki.html" data-area="minami" style="display: block; background: #fff; border-radius: 20px; overflow: hidden; text-decoration: none; color: #4A3A30; box-shadow: 0 4px 14px rgba(158,132,115,0.12)">
@@ -294,6 +301,18 @@ body.hm-lock{overflow:hidden}
 <span style="background: #E6F4F5; color: #23727A; padding: 2px 8px; border-radius: 999px">男性向け</span>
 <span style="background: #F3ECE4; color: #6E5545; padding: 2px 8px; border-radius: 999px">板橋区 南町</span>
 </div>
+<span class="vac" data-vacancy="shiinoki"></span>
+</div>
+</a>
+<a href="homes/maplehome.html" data-area="minami" style="display: block; background: #fff; border-radius: 20px; overflow: hidden; text-decoration: none; color: #4A3A30; box-shadow: 0 4px 14px rgba(158,132,115,0.12)">
+<img src="assets/img/h_maple.jpg" alt="メープルホームの外観" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">
+<div style="padding: 10px 12px 14px">
+<div style="font-size: 15px; font-weight: 900; line-height: 1.4">メープルホーム</div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; font-size: 11px">
+<span style="background: #FBE3EC; color: #B4466F; padding: 2px 8px; border-radius: 999px">女性向け</span>
+<span style="background: #F3ECE4; color: #6E5545; padding: 2px 8px; border-radius: 999px">板橋区 南町</span>
+</div>
+<span class="vac" data-vacancy="maplehome"></span>
 </div>
 </a>
 <a href="homes/chihaya.html" data-area="toshima" style="display: block; background: #fff; border-radius: 20px; overflow: hidden; text-decoration: none; color: #4A3A30; box-shadow: 0 4px 14px rgba(158,132,115,0.12)">
@@ -304,6 +323,7 @@ body.hm-lock{overflow:hidden}
 <span style="background: #E6F4F5; color: #23727A; padding: 2px 8px; border-radius: 999px">男性向け</span>
 <span style="background: #F3ECE4; color: #6E5545; padding: 2px 8px; border-radius: 999px">豊島区 千早</span>
 </div>
+<span class="vac" data-vacancy="chihaya"></span>
 </div>
 </a>
 <a href="homes/aozora.html" data-area="toshima" style="display: block; background: #fff; border-radius: 20px; overflow: hidden; text-decoration: none; color: #4A3A30; box-shadow: 0 4px 14px rgba(158,132,115,0.12)">
@@ -314,6 +334,7 @@ body.hm-lock{overflow:hidden}
 <span style="background: #E6F4F5; color: #23727A; padding: 2px 8px; border-radius: 999px">男性向け</span>
 <span style="background: #F3ECE4; color: #6E5545; padding: 2px 8px; border-radius: 999px">豊島区 池袋本町</span>
 </div>
+<span class="vac" data-vacancy="aozora"></span>
 </div>
 </a>
 </div>
@@ -342,8 +363,9 @@ body.hm-lock{overflow:hidden}
 <img src="assets/img/bear_blue.png" alt="" style="display: block; width: 64px; height: auto; margin: 6px 0 0 auto; transform: rotate(-6deg)">
 </div>
 <div style="display: grid; gap: 12px">
-<img src="assets/img/room.jpg" alt="居室の様子" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 24px">
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px">
+<img src="assets/img/room1.jpg" alt="居室の様子" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px">
+<img src="assets/img/room2.jpg" alt="居室の様子（別の角度から）" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px">
 <img src="assets/img/town_shop.jpg" alt="ホーム周辺の商業施設" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px">
 <img src="assets/img/town_street.jpg" alt="蓮根駅周辺の街並み" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px">
 </div>
@@ -359,9 +381,9 @@ body.hm-lock{overflow:hidden}
 <h2 id="price-h" style="margin: 4px 0 20px; text-align: center; font-size: 26px; font-weight: 900">ご利用料金（月額）</h2>
 <div style="position: relative; margin-top: 40px; background: #fff; border-radius: 24px; padding: 8px 20px">
 <img src="assets/img/head_brown.png" alt="" style="position: absolute; left: 24px; top: -42px; width: 86px; height: auto">
-<div style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px dashed #E3D6C8"><span style="font-weight: 700">家賃</span><span style="text-align: right"><b>35,000〜55,000円</b><br><span style="font-size: 12px; color: #6E5545">要件を満たすと家賃補助10,000円</span></span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px dashed #E3D6C8"><span style="font-weight: 700">家賃</span><span style="text-align: right"><b>37,500〜57,000円</b><br><span style="font-size: 12px; color: #6E5545">要件を満たすと家賃補助10,000円</span></span></div>
 <div style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px dashed #E3D6C8"><span style="font-weight: 700">食費</span><b>25,000〜38,000円</b></div>
-<div style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px dashed #E3D6C8"><span style="font-weight: 700">日用品費</span><b>10,000円</b></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1px dashed #E3D6C8"><span style="font-weight: 700">日用品費</span><b>5,000円</b></div>
 <div style="display: flex; justify-content: space-between; gap: 12px; padding: 14px 0"><span style="font-weight: 700">水道光熱費</span><b>15,000円</b></div>
 </div>
 <p style="margin: 10px 0 0; font-size: 12px; color: #6E5545; text-align: center">※ホームにより異なります。詳しくはお問い合わせください。</p>
@@ -426,7 +448,7 @@ body.hm-lock{overflow:hidden}
 <label style="display: block; font-size: 14px; font-weight: 700">メールアドレス<span style="margin-left: 6px; font-size: 11px; background: #B4466F; color: #fff; padding: 1px 8px; border-radius: 999px">必須</span><input type="email" placeholder="例）info@example.com" style="display: block; width: 100%; margin-top: 6px; min-height: 48px; padding: 12px 14px; border: 2px solid #EBDCCD; border-radius: 14px; background: #fff; font-family: inherit; font-size: 16px; color: #4A3A30"></label>
 </div>
 <label style="display: block; font-size: 14px; font-weight: 700">お問い合わせ内容<span style="margin-left: 6px; font-size: 11px; background: #B4466F; color: #fff; padding: 1px 8px; border-radius: 999px">必須</span><textarea rows="5" placeholder="ご質問やご希望の見学日などをご記入ください" style="display: block; width: 100%; margin-top: 6px; min-height: 48px; padding: 12px 14px; border: 2px solid #EBDCCD; border-radius: 14px; background: #fff; font-family: inherit; font-size: 16px; color: #4A3A30; min-height: 140px; resize: vertical"></textarea></label>
-<label style="display: flex; gap: 10px; align-items: center; font-size: 14px; min-height: 44px"><input type="checkbox" style="width: 22px; height: 22px; accent-color: #B4466F"><span><a href="#privacy">個人情報の取り扱い</a>に同意する</span></label>
+<label style="display: flex; gap: 10px; align-items: center; font-size: 14px; min-height: 44px"><input type="checkbox" style="width: 22px; height: 22px; accent-color: #B4466F"><span><a href="privacy.html" target="_blank" rel="noopener">個人情報の取り扱い</a>に同意する</span></label>
 <button type="submit" style="min-height: 56px; border: none; border-radius: 999px; background: #B4466F; color: #fff; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer">送信する</button>
 <p class="form-msg" id="form-msg" role="status">ただいまフォーム送信の準備中です。お手数ですが、お電話（03-6789-9339）でお問い合わせください。</p>
 </form>
@@ -441,7 +463,7 @@ body.hm-lock{overflow:hidden}
 <div style="line-height: 1.5"><div style="font-weight: 900">NPO法人ハッピーベア</div><div style="font-size: 12px">共同生活援助事業・相談支援事業</div></div>
 </div>
 <nav aria-label="フッター" style="display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px">
-<a href="#homes" style="color: #fff">事業所紹介</a><a href="recruit.html" style="color: #fff">求人情報</a><a href="blog.html" style="color: #fff">お知らせ</a><a href="company.html" style="color: #fff">会社情報</a><a href="#contact" style="color: #fff">お問い合わせ</a>
+<a href="#homes" style="color: #fff">事業所紹介</a><a href="recruit.html" style="color: #fff">求人情報</a><a href="blog.html" style="color: #fff">お知らせ</a><a href="company.html" style="color: #fff">法人情報</a><a href="#contact" style="color: #fff">お問い合わせ</a>
 </nav>
 </div>
 <p class="wrap" style="margin: 20px auto 0; font-size: 11px; opacity: 0.85">Copyright © NPO法人ハッピーベア All Rights Reserved.</p>
@@ -462,7 +484,7 @@ body.hm-lock{overflow:hidden}
 <a href="blog.html">お知らせ</a>
 <a href="#price">ご利用料金</a>
 <a href="recruit.html">求人情報</a>
-<a href="company.html">会社情報</a>
+<a href="company.html">法人情報</a>
 <a href="#contact">お問い合わせ</a>
 </nav>
 </div>
@@ -477,6 +499,7 @@ body.hm-lock{overflow:hidden}
 <button type="button" class="hm-arrow hm-next" id="hm-next" aria-label="次のホーム"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
 </div>
 </div>
+<script src="assets/vacancy.js"></script>
 <script src="assets/homes-data.js"></script>
 <script>
 (function(){
@@ -488,7 +511,7 @@ body.hm-lock{overflow:hidden}
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
   function slide(h){
     var f=h.feats.slice(0,4).map(function(x){return '<li><img src="assets/img/head_brown.png" alt="">'+esc(x)+'</li>';}).join('');
-    var fee=h.rent?'<div class="hm-fee"><span style="font-weight:700;white-space:nowrap">家賃</span><span style="text-align:right">'+esc(h.rent)+'<br><span style="font-size:12px;color:#6E5545">食費・日用品費・水道光熱費を含む合計 '+esc(h.total)+'</span></span></div>':'<div class="hm-fee"><span style="font-weight:700;white-space:nowrap">ご利用料金</span><span>お問い合わせください</span></div>';
+    var fee=h.rent?'<div class="hm-fee"><span style="font-weight:700;white-space:nowrap">家賃</span><span style="text-align:right">'+esc(h.rent)+'<br><span style="font-size:12px;color:#6E5545">要件を満たすと家賃補助10,000円</span></span></div><div class="hm-fee"><span style="font-weight:700;white-space:nowrap">食費</span><span style="text-align:right">'+esc(h.food)+'</span></div><div class="hm-fee"><span style="font-weight:700;white-space:nowrap">日用品費・水道光熱費</span><span style="text-align:right">5,000円・15,000円</span></div>':'<div class="hm-fee"><span style="font-weight:700;white-space:nowrap">ご利用料金</span><span>お問い合わせください</span></div>';
     var sexC=h.sex==='女性'?'background:#FBE3EC;color:#B4466F':'background:#E6F4F5;color:#23727A';
     return '<section class="hm-slide" aria-label="'+esc(h.name)+'">'+
       '<img class="hm-photo" src="assets/img/'+esc(h.img)+'" alt="'+esc(h.name)+'の外観">'+
@@ -497,7 +520,7 @@ body.hm-lock{overflow:hidden}
       '<p class="hm-access">'+esc(h.access)+'</p>'+
       '<a class="hm-ask" href="#contact" data-inquiry="vacancy" data-hm-close>空き状況を問い合わせる<span aria-hidden="true">→</span></a>'+
       '<ul class="hm-feats">'+f+'</ul>'+fee+
-      '<div class="hm-acts"><a href="#contact" data-hm-close style="background:#B4466F;color:#fff">見学・入居のご相談</a><a href="tel:0367899339" style="background:#fff;color:#23727A;border:2px solid #23727A">電話する</a></div>'+
+      '<div class="hm-acts"><a href="#contact" data-hm-close style="background:#B4466F;color:#fff">見学・入居のご相談</a></div>'+
       '<p style="margin:12px 0 0;text-align:center;font-size:13px"><a href="homes/'+esc(h.slug)+'.html">このホームのくわしい情報</a></p>'+
       '</section>';
   }
@@ -571,6 +594,18 @@ body.hm-lock{overflow:hidden}
   var f=document.getElementById('form');
   if(f)f.addEventListener('submit',function(e){e.preventDefault();document.getElementById('form-msg').classList.add('show');});
 })();
+</script>
+<script>
+(function(){var box=document.querySelector('.meal-show');if(!box)return;
+var im=box.querySelectorAll('img'),dt=box.querySelectorAll('.meal-dots span'),n=0;
+function show(k){im[n].classList.remove('on');dt[n].classList.remove('on');n=k;im[n].classList.add('on');dt[n].classList.add('on');}
+dt[0].classList.add('on');
+setInterval(function(){if(!document.hidden)show((n+1)%im.length);},3500);})();
+</script>
+<script>
+(function(){var V=window.HB_VACANCY||{homes:{}},L={open:'空きあり',full:'満室',ask:'お問い合わせください'};
+document.querySelectorAll('.vac[data-vacancy]').forEach(function(el){var k=el.getAttribute('data-vacancy'),st=V.homes[k]||'ask',r=(V.rooms||{})[k];
+el.textContent=(L[st]||L.ask)+(st==='open'&&r?'（'+r+'室）':'');el.className='vac v-'+(L[st]?st:'ask');});})();
 </script>
 </body>
 </html>

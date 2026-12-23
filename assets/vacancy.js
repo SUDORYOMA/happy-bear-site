@@ -1,9 +1,10 @@
 /*
-  空き状況データ（ここを書き換えるだけで、一覧・各ホームのページに反映されます）
+  空き状況データ（ここを書き換えるだけで、トップ・各ホームのページに反映されます）
   状態： "open" = 空きあり ／ "full" = 満室 ／ "ask" = お問い合わせください
+  rooms： 空きの部屋数（"open" のときだけ表示。例 "chihaya": 1）
 */
 window.HB_VACANCY = {
-  updated: "2026年8月7日",
+  updated: "2027年1月1日",
   homes: {
     "bearhouse": "full",   // ベアーハウス
     "bearhouse-2": "full",   // 第2ベアーハウス
@@ -11,9 +12,12 @@ window.HB_VACANCY = {
     "nanahoshi": "full",   // グループホーム七星
     "shion": "full",   // グループホーム志おん
     "ten": "full",   // グループホームてん
-    "maplehome": "full",   // メープルホーム
     "shiinoki": "full",   // グループホームしいの木
-    "chihaya": "full",   // ちは家
+    "maplehome": "full",   // メープルホーム
+    "chihaya": "open",   // ちは家
     "aozora": "full",   // ケアホーム青空
+  },
+  rooms: {
+    "chihaya": 1
   }
 };

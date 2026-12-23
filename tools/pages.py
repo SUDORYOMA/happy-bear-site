@@ -52,7 +52,7 @@ def page(path, title, desc, body, extra_js=''):
     depth = path.count('/')
     p = '../' * depth
     nav = [('index.html#whatis', 'グループホームとは'), ('index.html#homes', 'ホーム紹介'), ('blog.html', 'お知らせ'),
-           ('recruit.html', '求人情報'), ('company.html', '会社情報')]
+           ('recruit.html', '求人情報'), ('company.html', '法人情報')]
     pcnav = ''.join(f'<a href="{p}{h}" style="color: #4A3A30; text-decoration: none">{t}</a>' for h, t in nav)
     drawer = ''.join(f'<a href="{p}{h}">{t}</a>' for h, t in [('index.html', 'トップ')] + nav + [('index.html#contact', 'お問い合わせ')])
     out = f'''<!doctype html>
@@ -108,7 +108,8 @@ def page(path, title, desc, body, extra_js=''):
  o.addEventListener('click',function(){{s(true);}});c.addEventListener('click',function(){{s(false);}});
  d.addEventListener('click',function(e){{if(e.target===d||e.target.tagName==='A')s(false);}});
  var V=window.HB_VACANCY||{{homes:{{}}}},L={{open:['空きあり','v-open'],full:['満室','v-full'],ask:['お問い合わせください','v-ask']}};
- document.querySelectorAll('[data-vacancy]').forEach(function(el){{var st=V.homes[el.getAttribute('data-vacancy')]||'ask';var l=L[st]||L.ask;el.textContent=l[0];el.className='badge '+l[1];}});
+ document.querySelectorAll('[data-vacancy]').forEach(function(el){{var k=el.getAttribute('data-vacancy'),st=V.homes[k]||'ask';var l=L[st]||L.ask;var r=(V.rooms||{{}})[k];el.textContent=l[0]+(st==='open'&&r?'（'+r+'室）':'');el.className='badge '+l[1];}});
+ document.querySelectorAll('[data-vacancy-wait]').forEach(function(el){{if((V.homes[el.getAttribute('data-vacancy-wait')]||'')==='open')el.hidden=true;}});
  document.querySelectorAll('[data-vacancy-updated]').forEach(function(el){{el.textContent=V.updated||'';}});
 }})();
 </script>
@@ -123,48 +124,49 @@ def page(path, title, desc, body, extra_js=''):
 
 # ---------------- data ----------------
 AREAS = [('hasune', '板橋区 蓮根・志村'), ('minami', '板橋区 南町'), ('toshima', '豊島区')]
-COMMON_FEE = [('食費', '25,000円'), ('日用品費', '5,000円'), ('水道光熱費', '15,000円')]
+COMMON_FEE = [('日用品費', '5,000円'), ('水道光熱費', '15,000円')]
+RENT_NOTE = '要件を満たすと家賃補助10,000円'
 H = [
  dict(slug='bearhouse', name='ベアーハウス', area='hasune', place='板橋区 蓮根', sex='男性', img='h_bear1.jpg', opened='2012年4月',
-      access='都営三田線「蓮根駅」徒歩10分／コンビニまで徒歩3分', sewa='女性', build='戸建（築浅）',
-      feats=['日当たりのよい広いリビング', '対面式キッチンで職員と会話しやすい', '日当たりのよい個室、ベッド・エアコン備え付け', '浴室のタイルが冷たくない', '駐輪スペースあり', '第2ベアーハウスと合同でレクリエーションを行うことも'],
-      rent='45,000円〜', total='90,000円〜'),
+      access='都営三田線「蓮根駅」徒歩10分／コンビニまで徒歩3分', sewa='女性', build='戸建（2階建て）',
+      feats=['広々としたリビングと対面キッチン', '各階にトイレ・洗面所を設置', '個室、ベッド・エアコン備え付け', '屋根付きベランダで雨の日も洗濯できる', '駐輪スペースあり', '第2ベアーハウスがお隣り'],
+      rent='57,000円', food='38,000円', food_note='365日対応'),
  dict(slug='bearhouse-2', name='第2ベアーハウス', area='hasune', place='板橋区 蓮根', sex='男性', img='h_bear2.jpg', opened='2012年4月',
-      access='都営三田線「蓮根駅」徒歩10分／コンビニまで徒歩3分', sewa='男性', build='戸建',
-      feats=['広々としたリビングと対面キッチン', '屋根付きベランダで雨の日も洗濯できる', '玄関わきの庭でガーデニングができる', 'ベッド・エアコン備え付け', '屋根付きの駐輪スペースあり'],
-      rent='45,000円〜', total='90,000円〜'),
+      access='都営三田線「蓮根駅」徒歩10分／コンビニまで徒歩3分', sewa='女性', build='戸建（2階建て）',
+      feats=['広々としたリビングと対面キッチン', '各階にトイレ・洗面所を設置', '個室、ベッド・エアコン備え付け', '屋根付きベランダで雨の日も洗濯できる', '駐輪スペースあり', 'ベアーハウスがお隣り'],
+      rent='57,000円', food='30,000円'),
  dict(slug='subaru', name='ケアホーム昴', area='hasune', place='板橋区 蓮根', sex='男性', img='h_subaru.jpg', opened='2012年4月',
       access='都営三田線「蓮根駅」徒歩5分／コンビニまで徒歩4分', sewa='女性', build='アパート（2DK×2部屋）',
-      feats=['2DKの部屋が2つで1つのホーム', '両室に冷蔵庫、テレビなど必要な家電がそろう', '家具の配置は自由', '休日は野球観戦や買い物に出かけることも', '駐輪スペースあり'],
-      rent='40,000円', total='85,000円'),
+      feats=['2DKの部屋が2つで1つのホーム', '個室、エアコン備え付け', '両室に冷蔵庫、テレビなど必要な家電がそろう', '駐輪スペースあり'],
+      rent='42,000円', food='30,000円'),
  dict(slug='nanahoshi', name='グループホーム七星', area='hasune', place='板橋区 蓮根', sex='男性', img='h_nanahoshi.jpg', opened='2013年2月',
-      access='都営三田線「蓮根駅」徒歩5分／コンビニまで徒歩1分', sewa='女性', build='アパート（3階建ての2階）',
-      feats=['3階建てアパートの2階すべてがグループホーム', '広いリビングで会話がはずむ', 'サンルーフで雨の日も洗濯物が干せる', '商店街に面していて買い物に便利', '浴室のタイルが冷たくない', 'グループホーム志おんと同じ建物'],
-      rent='35,000円 または 45,000円', total='80,000円 または 90,000円'),
+      access='都営三田線「蓮根駅」徒歩10分／コンビニまで徒歩3分', sewa='女性', build='戸建（3階建ての2階と3階部分）',
+      feats=['広いリビングで会話がはずむ', '各階にトイレ・洗面所を設置', '個室、エアコン備え付け', '駐輪スペースあり', 'グループホーム志おんと同じ建物'],
+      rent='55,000円', food='30,000円'),
  dict(slug='shion', name='グループホーム志おん', area='hasune', place='板橋区 蓮根', sex='男性', img='h_shion.jpg', opened='2023年4月',
-      access='都営三田線「蓮根駅」徒歩5分（グループホーム七星と同じ建物）', sewa='—', build='アパート',
-      feats=['2023年4月に開所した、いちばん新しいホーム', 'グループホーム七星と同じ建物', '商店街に面していて買い物に便利'],
-      rent=None, total=None),
+      access='都営三田線「蓮根駅」徒歩10分／コンビニまで徒歩3分', sewa='女性', build='戸建（3階建ての1階と2階部分）',
+      feats=['広いリビングで会話がはずむ', '各階にトイレ・洗面所を設置', '個室、エアコン備え付け', '駐輪スペースあり', 'グループホーム七星と同じ建物'],
+      rent='55,000円', food='38,000円', food_note='365日対応'),
  dict(slug='ten', name='グループホームてん', area='hasune', place='板橋区 志村', sex='男性', img='h_ten.jpg', opened='2015年7月',
-      access='都営三田線「志村三丁目駅」徒歩7分／コンビニまで徒歩3分', sewa='男性', build='戸建（リフォーム済み）',
-      feats=['リフォーム済みで、お風呂もリニューアル', '日当たり・風通しのよい居室', 'みんなで集まれるリビング', '2階からの眺めがよく、まわりは緑が多い', '駐輪スペースあり'],
-      rent='40,000円', total='85,000円'),
- dict(slug='maplehome', name='メープルホーム', area='minami', place='板橋区 南町', sex='女性', img='h_maple.jpg', opened='2014年10月',
-      access='東京メトロ有楽町線「要町駅」徒歩12分／コンビニまで徒歩2分', sewa='女性', build='戸建（2DKの一軒家×2）',
-      feats=['2DKの一軒家が2つで1つのホーム', '東向きの窓で日当たりがよい', '築浅できれいな建物', '池袋に近く、外食や休日のお出かけに便利', '駐輪スペースあり'],
-      rent='50,000円', total='95,000円'),
+      access='都営三田線「志村三丁目駅」徒歩7分／コンビニまで徒歩3分', sewa='男性', build='戸建（2階建て）',
+      feats=['広々としたリビングと対面キッチン', '個室、ベッド・エアコン備え付け', '屋根付きベランダで雨の日も洗濯できる', '駐輪スペースあり'],
+      rent='37,500〜43,000円', food='25,000円'),
  dict(slug='shiinoki', name='グループホームしいの木', area='minami', place='板橋区 南町', sex='男性', img='h_shiinoki.jpg', opened='2015年9月',
-      access='東京メトロ有楽町線「要町駅」徒歩12分／コンビニまで徒歩2分', sewa='男性', build='戸建',
-      feats=['法人内でいちばん築年数が新しい建物', '日当たりのよい明るい居室', '対面キッチン', '2階にみんなで使える物干しベランダ', '池袋に近く外出に便利'],
-      rent='45,000円', total='90,000円'),
+      access='東京メトロ有楽町線および副都心線「要町駅」徒歩12分／コンビニまで徒歩2分', sewa='男性', build='戸建（2階建て）',
+      feats=['広々としたリビングと対面キッチン', '各階にトイレ・洗面所を設置', '個室、エアコン備え付け', '駐輪スペースあり', '池袋近く外出に便利'],
+      rent='57,000円', food='30,000円'),
+ dict(slug='maplehome', name='メープルホーム', area='minami', place='板橋区 南町', sex='女性', img='h_maple.jpg', opened='2014年10月',
+      access='東京メトロ有楽町線および副都心線「要町駅」徒歩12分／コンビニまで徒歩2分', sewa='女性', build='戸建（2DKの一軒家×2）',
+      feats=['2DKの一軒家が2つで1つのホーム', '個室、エアコン備え付け', '駐輪スペースあり', '池袋近く外出に便利'],
+      rent='57,000円', food='30,000円'),
  dict(slug='chihaya', name='ちは家', area='toshima', place='豊島区 千早', sex='男性', img='h_chihaya.jpg', opened='2012年2月',
-      access='東京メトロ有楽町線「千川駅」徒歩10分／コンビニまで徒歩3分', sewa='男性', build='戸建（2階建て）',
-      feats=['閑静な住宅街', '「あかりとり」のある明るい廊下', '広めのリビング、キッチンのカウンター越しに会話できる', '利用者さんの要望でベランダを増設'],
-      rent='43,000円（更新料込）', total='88,000円'),
+      access='東京メトロ有楽町線および副都心線「千川駅」徒歩10分／コンビニまで徒歩2分', sewa='男性', build='戸建（2階建て）',
+      feats=['広々としたリビングと対面キッチン', '個室、エアコン備え付け', '屋根付きベランダで雨の日も洗濯できる', '池袋近く外出に便利'],
+      rent='43,000円', food='30,000円'),
  dict(slug='aozora', name='ケアホーム青空', area='toshima', place='豊島区 池袋本町', sex='男性', img='h_aozora.jpg', opened='2012年7月',
       access='東武東上線「北池袋駅」徒歩5分／コンビニまで徒歩3分', sewa='女性', build='戸建（2階建て）',
-      feats=['駅近で通勤・通所や休日のお出かけに便利', '2階にもトイレ・洗面所（湯沸かし器付き）', '収納スペースが広い', '日当たりのよいベランダで洗濯できる', 'みんなで夕食。カラオケやボウリングに行くことも'],
-      rent='38,000円 または 50,000円（更新料込）', total='83,000円 または 95,000円'),
+      feats=['駅近で通勤・通所や休日のお出かけに便利', '個室、エアコン備え付け', '各階にトイレ・洗面所を設置', '池袋近く外出に便利'],
+      rent='38,000〜50,000円', food='30,000円'),
 ]
 BY = {h['slug']: h for h in H}
 
@@ -172,19 +174,22 @@ BY = {h['slug']: h for h in H}
 import json
 open(OUT + 'assets/homes-data.js', 'w', encoding='utf-8').write(
     '/* tools/pages.py が自動で作るファイルです。直接編集しないでください */\nwindow.HB_HOMES = '
-    + json.dumps([{k: h[k] for k in ('slug', 'name', 'area', 'place', 'sex', 'img', 'access', 'feats', 'rent', 'total')} for h in H], ensure_ascii=False, indent=1)
+    + json.dumps([{k: h[k] for k in ('slug', 'name', 'area', 'place', 'sex', 'img', 'access', 'feats', 'rent', 'food')} for h in H], ensure_ascii=False, indent=1)
     + ';\nwindow.HB_COMMON_FEE = ' + json.dumps(COMMON_FEE, ensure_ascii=False) + ';\n')
 
-# vacancy data file (staff edit this)
-open(OUT + 'assets/vacancy.js', 'w', encoding='utf-8').write('''/*
-  空き状況データ（ここを書き換えるだけで、一覧・各ホームのページに反映されます）
+# vacancy data file (staff edit this) -- created only when missing, never overwritten
+if not os.path.exists(OUT + 'assets/vacancy.js'):
+    open(OUT + 'assets/vacancy.js', 'w', encoding='utf-8').write('''/*
+  空き状況データ（ここを書き換えるだけで、トップ・各ホームのページに反映されます）
   状態： "open" = 空きあり ／ "full" = 満室 ／ "ask" = お問い合わせください
+  rooms： 空きの部屋数（"open" のときだけ表示。例 "chihaya": 1）
 */
 window.HB_VACANCY = {
-  updated: "2026年8月7日",
+  updated: "2027年1月1日",
   homes: {
 ''' + '\n'.join(f'    "{h["slug"]}": "full",   // {h["name"]}' for h in H) + '''
-  }
+  },
+  rooms: {}
 };
 ''')
 
@@ -209,12 +214,11 @@ def home_card(h, p=''):
 for h in H:
     p = '../'
     feats = ''.join(f'<li style="display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px dashed #E3D6C8"><img src="{p}assets/img/head_brown.png" alt="" style="width: 26px; height: auto; flex: 0 0 26px; align-self: flex-start; margin-top: 5px">{html.escape(f)}</li>' for f in h['feats'])
-    if h['rent']:
-        fee_rows = [('家賃', h['rent'])] + COMMON_FEE + [('合計', h['total'])]
-        fee = ''.join(f'<div style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px dashed #E3D6C8{"; font-weight: 900; color: #B4466F" if k == "合計" else ""}"><span style="font-weight: 700">{k}</span><span style="text-align: right">{v}</span></div>' for k, v in fee_rows)
-        fee += '<p style="margin: 10px 0 0; font-size: 12px; color: #6E5545">※家賃は別途更新料がかかる場合があります。国や区市町村の助成（家賃補助）が出る場合があります。<br>※初回のみ入所金70,000円（修繕費50,000円・レクリエーション費20,000円）</p>'
-    else:
-        fee = '<p style="margin: 0; padding: 12px 0">ご利用料金はお問い合わせください。</p>'
+    def fee_row(k, v, note=''):
+        n = f'<br><span style="font-size: 12px; color: #6E5545; font-weight: 400">{note}</span>' if note else ''
+        return f'<div style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px dashed #E3D6C8"><span style="font-weight: 700; white-space: nowrap">{k}</span><span style="text-align: right"><b>{v}</b>{n}</span></div>'
+    fee = fee_row('家賃', h['rent'], RENT_NOTE) + fee_row('食費', h['food'], h.get('food_note', '')) + ''.join(fee_row(k, v) for k, v in COMMON_FEE)
+    fee += '<p style="margin: 10px 0 0; font-size: 12px; color: #6E5545">※家賃は別途更新料がかかる場合があります。国や区市町村の助成（家賃補助）が出る場合があります。<br>※初回のみ入所金70,000円（修繕費50,000円・レクリエーション費20,000円）</p>'
     others = [o for o in H if o['area'] == h['area'] and o['slug'] != h['slug']][:4]
     body = f'''<section style="background: #FFF6D9; padding: 20px 0 36px">
 <div class="wrap">
@@ -229,8 +233,8 @@ for h in H:
 <img src="{p}assets/img/head_blue.png" alt="" style="position: absolute; right: 20px; top: -40px; width: 82px; height: auto">
 <div style="font-size: 13px; font-weight: 700; color: #6E5545">現在の空き状況</div>
 <div style="margin: 6px 0"><span data-vacancy="{h["slug"]}" class="badge v-ask" style="font-size: 16px; padding: 6px 18px">お問い合わせください</span></div>
-<div style="font-size: 12px; color: #6E5545">更新日：<span data-vacancy-updated></span>　空き待ちのご相談も受け付けています。</div>
-<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px"><a class="btn btn-pink" href="{p}index.html#contact" style="flex: 1 1 160px">見学・入居のご相談</a><a class="btn btn-line" href="tel:0367899339" style="flex: 1 1 160px">03-6789-9339</a></div>
+<div style="font-size: 12px; color: #6E5545">更新日：<span data-vacancy-updated></span><span data-vacancy-wait="{h["slug"]}">　空き待ちのご相談も受け付けています。</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px"><a class="btn btn-pink" href="{p}index.html#contact" style="flex: 1 1 160px">見学・入居のご相談</a></div>
 </div>
 </div></div></div></section>
 <section class="sec"><div class="wrap g2" style="align-items: start">
@@ -241,7 +245,7 @@ for h in H:
 <div><dt>所在地</dt><dd>{h["place"]}</dd></div>
 <div><dt>アクセス</dt><dd>{html.escape(h["access"])}</dd></div>
 <div><dt>対象</dt><dd>知的障害のある方（{h["sex"]}）</dd></div>
-<div><dt>定員</dt><dd>4名</dd></div>
+<div><dt>定員</dt><dd>4人</dd></div>
 <div><dt>世話人</dt><dd>{h["sewa"]}</dd></div>
 <div><dt>建物</dt><dd>{h["build"]}</dd></div>
 </dl>
@@ -264,7 +268,7 @@ for h in H:
 
 # ---------------- blog.html ----------------
 POST_TITLE = 'ホームページをリニューアルしました。'
-POST_DATE = '2026.12.14'
+POST_DATE = '2027.1.1'
 body = f"""<section style="position: relative; overflow: hidden; background: #FCE5D8; padding: 32px 0 64px">
 <img src="assets/img/head_blue.png" alt="" style="position: absolute; right: 16px; bottom: 0; width: 100px; height: auto">
 <div class="wrap">
@@ -298,7 +302,7 @@ body = f"""<section style="background: #FCE5D8; padding: 24px 0 32px">
 <li><a href="{p}index.html#homes">ホーム紹介</a>（各ホームのくわしい情報）</li>
 <li><a href="{p}index.html#whatis">グループホームってなあに？</a></li>
 <li><a href="{p}recruit.html">求人情報</a></li>
-<li><a href="{p}company.html">会社情報（法人概要・沿革）</a></li>
+<li><a href="{p}company.html">法人情報（法人概要・沿革）</a></li>
 </ul>
 <p>今後もお知らせをこちらでお届けしていきます。これからもどうぞよろしくお願いいたします。</p>
 <p style="text-align: center; margin-top: 32px"><a class="btn btn-line" href="{p}blog.html">お知らせ一覧へ戻る</a></p>
@@ -306,25 +310,25 @@ body = f"""<section style="background: #FCE5D8; padding: 24px 0 32px">
 page('blog/renewal.html', POST_TITLE, 'NPO法人ハッピーベアのホームページをリニューアルしました。', body)
 
 # ---------------- company.html ----------------
-gai = [('法人名', 'NPO法人ハッピーベア（特定非営利活動法人）'), ('設立', '2011年9月'), ('所在地', '〒174-0046 東京都板橋区蓮根'),
-       ('電話（事務局）', '<a href="tel:0367899339">03-6789-9339</a>'), ('FAX（事務局）', '03-6735-4856'),
+gai = [('法人名', 'NPO法人ハッピーベア（特定非営利活動法人）'), ('代表者', '理事長 中村忠行'), ('設立', '2011年9月'),
+       ('電話（事務局）', '<a href="tel:0367899339">03-6789-9339</a>'), ('FAX（事務局）', '03-6789-9339'),
        ('事業内容', '共同生活援助事業（グループホーム）<br>相談支援事業（はすね相談支援センター／2024年4月〜）'),
        ('事業所', 'グループホーム 10ヶ所（板橋区 8・豊島区 2）'),
        ('目的', '知的障害のある方が地域で安心して暮らせるよう、人間性を尊重した生活支援・自立促進・地域生活支援を行い、福祉の増進に寄与すること')]
 rows = ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in gai)
-hist = [('2011年9月', '法人格を取得'), ('2012年2月', '「ちは家」開所'), ('2012年4月', 'NPO法人木の実の会から独立し、複数のホームを引き継ぐ'),
-        ('2012年7月', '「ケアホーム青空」開所'), ('2013年2月', '「グループホーム七星」開所'), ('2014年1月', '石川支部を設立、「ケアホームたんぽぽ」開所'),
+hist = [('2011年9月', '法人格を取得'), ('2012年2月', '「ちは家」開所'), ('2012年4月', 'NPO法人木の実の会から独立し、複数（ベアーハウス、第2ベアーハウス、北陽寮、ケアホーム昴）のホームを引き継ぐ'),
+        ('2012年7月', '「ケアホーム青空」開所'), ('2013年2月', '「グループホーム七星」開所'), ('2014年1月', '石川支部を設立（2021年10月解散）、「ケアホームたんぽぽ」開所（2021年10月閉所）'),
         ('2014年10月', '「メープルホーム」開所'), ('2015年7月', '「グループホームてん」開所'), ('2015年9月', '「グループホームしいの木」開所'),
-        ('2023年4月', '「グループホーム志おん」開所'), ('2024年4月', '「はすね相談支援センター」開所（相談支援事業）')]
+        ('2023年4月', '「グループホーム志おん」開所'), ('2024年4月', '「はすね相談支援センター」開所（相談支援事業）'), ('2026年10月', '「北陽寮」閉所')]
 cols = ['#E886AE', '#82C8CE', '#A08674']
 tl = ''.join(f'<li style="position: relative; padding: 0 0 18px 18px"><span aria-hidden="true" style="position: absolute; left: -9px; top: 7px; width: 16px; height: 16px; border-radius: 50%; background: {cols[i % 3]}; border: 3px solid #fff"></span><b style="display: block; color: #6E5545; font-size: 13px">{y}</b>{e}</li>' for i, (y, e) in enumerate(hist))
 body = f'''<section style="position: relative; overflow: hidden; background: #E6F4F5; padding: 32px 0 84px">
 <img src="assets/img/bears.png" alt="" style="position: absolute; right: 12px; bottom: 0; width: 140px; height: auto">
 <div class="wrap">
-<nav aria-label="パンくず" style="font-size: 12px; margin-bottom: 8px"><a href="index.html">トップ</a> ／ 会社情報</nav>
-<p class="eyebrow">COMPANY</p>
-<h1 class="h1">会社情報</h1>
-<p style="margin: 0; max-width: 560px">法人の概要と、これまでのあゆみです。</p>
+<nav aria-label="パンくず" style="font-size: 12px; margin-bottom: 8px"><a href="index.html">トップ</a> ／ 法人情報</nav>
+<p class="eyebrow">CORPORATION</p>
+<h1 class="h1">法人情報</h1>
+<p style="margin: 0; max-width: 560px">法人の概要と沿革です。</p>
 </div></section>
 <section class="sec"><div class="wrap" style="max-width: 820px">
 <img src="assets/img/head_pink.png" alt="" style="display: block; width: 46px; height: auto; margin: 0 auto 2px">
@@ -337,5 +341,50 @@ body = f'''<section style="position: relative; overflow: hidden; background: #E6
 <ol style="list-style: none; margin: 0 0 0 10px; padding: 0 0 0 0; border-left: 3px solid #F6D3DF">{tl}</ol>
 <p style="margin: 6px 0 0; font-size: 13px; color: #6E5545">これからも、新しいホームの開所を計画しています。</p>
 </div></section>'''
-page('company.html', '会社情報（法人概要・沿革）', 'NPO法人ハッピーベアの法人概要と沿革。2011年設立、板橋区・豊島区でグループホームを運営しています。', body)
+page('company.html', '法人情報（法人概要・沿革）', 'NPO法人ハッピーベアの法人概要と沿革。2011年設立、板橋区・豊島区でグループホームを運営しています。', body)
+
+# ---------------- privacy.html ----------------
+PRIV = [
+ ('目的', ['当法人は、お問い合わせから取得する個人情報については、適切に管理し法令に基づき安全に取り扱います。']),
+ ('取得する個人情報', ['当法人が取得する個人情報は以下のとおりです。',
+   ('問い合わせ時', '氏名、連絡先（電話番号、メールアドレス）'),
+   ('見学・入居の相談時以降', '見学・入居希望者の生年月日、住所、連絡先、障害支援区分等'),
+   ('求人についての問い合わせ以降', '求職者の氏名、生年月日、住所、連絡先、学歴、職歴、資格、応募書類に記載された情報等')]),
+ ('利用目的', ['取得した個人情報は、以下の目的の範囲内で利用します。',
+   ('見学・入居希望者について', '希望者への連絡、問い合わせ対応、見学・入居手続きに必要な業務（見学・入居決定者のみ）'),
+   ('求職者について', '採用選考の実施、求職者への連絡、問い合わせ対応、入職手続きに必要な業務（採用決定者のみ）')]),
+ ('個人情報の第三者提供', ['当法人は、以下の場合を除き、個人情報を第三者に提供しません。',
+   ('', '見学・入居希望者および求職者本人の同意がある場合'), ('', '法令に基づく場合'),
+   ('', '見学・入居希望者および求職者に必要な範囲で業務委託先に提供する場合（委託先には適切な管理を義務付けます）')]),
+ ('個人情報の管理', ['当法人は、見学・入居希望者および求職者の個人情報について、漏えい・紛失・改ざん等を防止するため、適切な安全管理措置を講じます。']),
+ ('未契約（見学・入居希望者）および不採用（求職者）時の情報取扱い', ['未契約および不採用となった場合の個人情報は、一定期間保管後、適切な方法で廃棄・削除します。']),
+ ('開示・訂正・削除の請求', ['見学・入居希望者および求職者から、自己の個人情報の開示・訂正・削除等の請求があった場合、法令に基づき適切に対応します。']),
+]
+def priv_block(items):
+    out, lis = '', ''
+    for it in items:
+        if isinstance(it, tuple):
+            k, v = it
+            lis += f'<li style="margin: 4px 0">{"<b>" + k + "</b>：" if k else ""}{v}</li>'
+        else:
+            out += f'<p style="margin: 0 0 6px">{it}</p>'
+    if lis:
+        out += f'<ul style="margin: 0; padding-left: 1.4em">{lis}</ul>'
+    return out
+secs = ''.join(f'<section style="padding: 18px 0; border-bottom: 1px dashed #E3D6C8"><h2 style="margin: 0 0 8px; font-size: 17px; font-weight: 900; color: #B4466F">{t}</h2>{priv_block(b)}</section>' for t, b in PRIV)
+body = f'''<section style="background: #FBE3EC; padding: 32px 0 40px">
+<div class="wrap" style="max-width: 820px">
+<nav aria-label="パンくず" style="font-size: 12px; margin-bottom: 8px"><a href="index.html">トップ</a> ／ 個人情報の取り扱いについて</nav>
+<p class="eyebrow" style="color: #B4466F">PRIVACY</p>
+<h1 class="h1">個人情報の取り扱いについて</h1>
+</div></section>
+<section class="sec" style="padding-top: 16px"><div class="wrap" style="max-width: 820px; font-size: 14px">
+{secs}
+<section style="padding: 18px 0"><h2 style="margin: 0 0 8px; font-size: 17px; font-weight: 900; color: #B4466F">問い合わせ窓口</h2>
+<p style="margin: 0 0 6px">個人情報の取扱いに関するお問い合わせは、以下の窓口までご連絡ください。</p>
+<div style="background: #fff; border-radius: 18px; padding: 14px 18px; box-shadow: 0 4px 14px rgba(158,132,115,0.10)">NPO法人ハッピーベア　採用担当<br>Email：<a href="mailto:jimukyoku@happy-bear.org">jimukyoku@happy-bear.org</a><br>TEL：<a href="tel:0367899339">03-6789-9339</a></div>
+</section>
+<p style="text-align: center; margin: 24px 0 0"><a class="btn btn-line" href="index.html#contact">お問い合わせフォームへ戻る</a></p>
+</div></section>'''
+page('privacy.html', '個人情報の取り扱いについて', 'NPO法人ハッピーベアの個人情報の取り扱いについて。', body)
 print('pages ok')
