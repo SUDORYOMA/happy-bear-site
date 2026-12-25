@@ -41,6 +41,8 @@ details[open] summary svg{transform:rotate(180deg)}
 .drawer-panel a{display:block;padding:14px 8px;border-bottom:1px dashed #E3D6C8;color:#4A3A30;text-decoration:none;font-weight:700}
 .form-msg{display:none;margin:0;padding:12px 14px;border-radius:14px;background:#E6F4F5;color:#1D6168;font-size:14px}
 .form-msg.show{display:block}
+.form-msg.err{background:#FBE3EC;color:#8E2F55}
+#form button[disabled]{opacity:.6;cursor:default}
 /* ホーム紹介ポップアップ */
 .hm{position:fixed;inset:0;z-index:60;background:rgba(74,58,48,.55);display:none;align-items:center;justify-content:center;padding:12px;font-family:'Zen Maru Gothic',sans-serif;color:#4A3A30}
 .hm *,.hm{box-sizing:border-box}
@@ -438,19 +440,20 @@ body.hm-lock{overflow:hidden}
 <form id="form" action="#" method="post" style="position: relative; background: #fff; border-radius: 24px; padding: 24px 20px; display: grid; gap: 18px">
 <img src="assets/img/head_blue.png" alt="" style="position: absolute; right: 24px; top: -40px; width: 82px; height: auto">
 <label style="display: block; font-size: 14px; font-weight: 700">お問い合わせの種類<span style="margin-left: 6px; font-size: 11px; background: #B4466F; color: #fff; padding: 1px 8px; border-radius: 999px">必須</span>
-<select id="inquiry-type" style="display: block; width: 100%; margin-top: 6px; min-height: 48px; padding: 12px 14px; border: 2px solid #EBDCCD; border-radius: 14px; background: #fff; font-family: inherit; font-size: 16px; color: #4A3A30"><option value="visit">見学・入居のご相談</option><option value="vacancy">空き状況のお問い合わせ</option><option value="recruit">求人について</option><option value="other">その他</option></select></label>
+<select id="inquiry-type" name="お問い合わせの種類" required style="display: block; width: 100%; margin-top: 6px; min-height: 48px; padding: 12px 14px; border: 2px solid #EBDCCD; border-radius: 14px; background: #fff; font-family: inherit; font-size: 16px; color: #4A3A30"><option value="visit">見学・入居のご相談</option><option value="vacancy">空き状況のお問い合わせ</option><option value="recruit">求人について</option><option value="other">その他</option></select></label>
 <div class="g2" style="gap: 18px">
-<label style="display: block; font-size: 14px; font-weight: 700">お名前<span style="margin-left: 6px; font-size: 11px; background: #B4466F; color: #fff; padding: 1px 8px; border-radius: 999px">必須</span><input type="text" placeholder="例）板橋 花子" style="display: block; width: 100%; margin-top: 6px; min-height: 48px; padding: 12px 14px; border: 2px solid #EBDCCD; border-radius: 14px; background: #fff; font-family: inherit; font-size: 16px; color: #4A3A30"></label>
-<label style="display: block; font-size: 14px; font-weight: 700">ふりがな<input type="text" placeholder="例）いたばし はなこ" style="display: block; width: 100%; margin-top: 6px; min-height: 48px; padding: 12px 14px; border: 2px solid #EBDCCD; border-radius: 14px; background: #fff; font-family: inherit; font-size: 16px; color: #4A3A30"></label>
+<label style="display: block; font-size: 14px; font-weight: 700">お名前<span style="margin-left: 6px; font-size: 11px; background: #B4466F; color: #fff; padding: 1px 8px; border-radius: 999px">必須</span><input type="text" name="お名前" autocomplete="name" required maxlength="100" placeholder="例）板橋 花子" style="display: block; width: 100%; margin-top: 6px; min-height: 48px; padding: 12px 14px; border: 2px solid #EBDCCD; border-radius: 14px; background: #fff; font-family: inherit; font-size: 16px; color: #4A3A30"></label>
+<label style="display: block; font-size: 14px; font-weight: 700">ふりがな<input type="text" name="ふりがな" maxlength="100" placeholder="例）いたばし はなこ" style="display: block; width: 100%; margin-top: 6px; min-height: 48px; padding: 12px 14px; border: 2px solid #EBDCCD; border-radius: 14px; background: #fff; font-family: inherit; font-size: 16px; color: #4A3A30"></label>
 </div>
 <div class="g2" style="gap: 18px">
-<label style="display: block; font-size: 14px; font-weight: 700">電話番号<span style="margin-left: 6px; font-size: 11px; background: #B4466F; color: #fff; padding: 1px 8px; border-radius: 999px">必須</span><input type="tel" placeholder="例）03-1234-5678" style="display: block; width: 100%; margin-top: 6px; min-height: 48px; padding: 12px 14px; border: 2px solid #EBDCCD; border-radius: 14px; background: #fff; font-family: inherit; font-size: 16px; color: #4A3A30"></label>
-<label style="display: block; font-size: 14px; font-weight: 700">メールアドレス<span style="margin-left: 6px; font-size: 11px; background: #B4466F; color: #fff; padding: 1px 8px; border-radius: 999px">必須</span><input type="email" placeholder="例）info@example.com" style="display: block; width: 100%; margin-top: 6px; min-height: 48px; padding: 12px 14px; border: 2px solid #EBDCCD; border-radius: 14px; background: #fff; font-family: inherit; font-size: 16px; color: #4A3A30"></label>
+<label style="display: block; font-size: 14px; font-weight: 700">電話番号<span style="margin-left: 6px; font-size: 11px; background: #B4466F; color: #fff; padding: 1px 8px; border-radius: 999px">必須</span><input type="tel" name="電話番号" autocomplete="tel" required maxlength="30" placeholder="例）03-1234-5678" style="display: block; width: 100%; margin-top: 6px; min-height: 48px; padding: 12px 14px; border: 2px solid #EBDCCD; border-radius: 14px; background: #fff; font-family: inherit; font-size: 16px; color: #4A3A30"></label>
+<label style="display: block; font-size: 14px; font-weight: 700">メールアドレス<span style="margin-left: 6px; font-size: 11px; background: #B4466F; color: #fff; padding: 1px 8px; border-radius: 999px">必須</span><input type="email" name="email" autocomplete="email" required maxlength="200" placeholder="例）info@example.com" style="display: block; width: 100%; margin-top: 6px; min-height: 48px; padding: 12px 14px; border: 2px solid #EBDCCD; border-radius: 14px; background: #fff; font-family: inherit; font-size: 16px; color: #4A3A30"></label>
 </div>
-<label style="display: block; font-size: 14px; font-weight: 700">お問い合わせ内容<span style="margin-left: 6px; font-size: 11px; background: #B4466F; color: #fff; padding: 1px 8px; border-radius: 999px">必須</span><textarea rows="5" placeholder="ご質問やご希望の見学日などをご記入ください" style="display: block; width: 100%; margin-top: 6px; min-height: 48px; padding: 12px 14px; border: 2px solid #EBDCCD; border-radius: 14px; background: #fff; font-family: inherit; font-size: 16px; color: #4A3A30; min-height: 140px; resize: vertical"></textarea></label>
-<label style="display: flex; gap: 10px; align-items: center; font-size: 14px; min-height: 44px"><input type="checkbox" style="width: 22px; height: 22px; accent-color: #B4466F"><span><a href="privacy.html" target="_blank" rel="noopener">個人情報の取り扱い</a>に同意する</span></label>
+<label style="display: block; font-size: 14px; font-weight: 700">お問い合わせ内容<span style="margin-left: 6px; font-size: 11px; background: #B4466F; color: #fff; padding: 1px 8px; border-radius: 999px">必須</span><textarea rows="5" name="お問い合わせ内容" required maxlength="5000" placeholder="ご質問やご希望の見学日などをご記入ください" style="display: block; width: 100%; margin-top: 6px; min-height: 48px; padding: 12px 14px; border: 2px solid #EBDCCD; border-radius: 14px; background: #fff; font-family: inherit; font-size: 16px; color: #4A3A30; min-height: 140px; resize: vertical"></textarea></label>
+<label style="display: flex; gap: 10px; align-items: center; font-size: 14px; min-height: 44px"><input type="checkbox" required style="width: 22px; height: 22px; accent-color: #B4466F"><span><a href="privacy.html" target="_blank" rel="noopener">個人情報の取り扱い</a>に同意する</span></label>
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display: none">
 <button type="submit" style="min-height: 56px; border: none; border-radius: 999px; background: #B4466F; color: #fff; font-family: inherit; font-size: 17px; font-weight: 700; cursor: pointer">送信する</button>
-<p class="form-msg" id="form-msg" role="status">ただいまフォーム送信の準備中です。お手数ですが、お電話（03-6789-9339）でお問い合わせください。</p>
+<p class="form-msg" id="form-msg" role="status"></p>
 </form>
 <p style="margin: 18px 0 0; font-size: 13px; text-align: center">〒174-0046 東京都板橋区蓮根1丁目20番10号</p>
 </div>
@@ -592,7 +595,26 @@ body.hm-lock{overflow:hidden}
   document.addEventListener('click',function(e){var a=e.target.closest('[data-inquiry]');if(a&&sel)sel.value=a.getAttribute('data-inquiry');});
   if(sel&&/[?&]inquiry=vacancy/.test(location.search))sel.value='vacancy';
   var f=document.getElementById('form');
-  if(f)f.addEventListener('submit',function(e){e.preventDefault();document.getElementById('form-msg').classList.add('show');});
+  /* 送信先（FormSubmit）。届け先を変えるときはここのメールアドレスを書き換える */
+  var FORM_URL='https://formsubmit.co/ajax/jimukyoku@happy-bear.org';
+  var msg=document.getElementById('form-msg');
+  function say(t,err){msg.textContent=t;msg.className='form-msg show'+(err?' err':'');}
+  if(f)f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var btn=f.querySelector('button[type=submit]');
+    if(btn.disabled)return;
+    var d={};new FormData(f).forEach(function(v,k){d[k]=v;});
+    if(d._honey)return;
+    d['お問い合わせの種類']=sel.options[sel.selectedIndex].text;
+    d._subject='【ホームページ】'+d['お問い合わせの種類']+'（'+d['お名前']+' 様）';
+    d._replyto=d.email;d._template='table';
+    btn.disabled=true;btn.textContent='送信中…';msg.className='form-msg';
+    fetch(FORM_URL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)})
+      .then(function(r){return r.json().then(function(j){if(!r.ok||String(j.success)!=='true')throw new Error(j.message||r.status);});})
+      .then(function(){f.reset();say('お問い合わせを送信しました。ありがとうございます。担当者よりご連絡いたします。');})
+      .catch(function(){say('送信できませんでした。お手数ですが、お電話（03-6789-9339）でお問い合わせください。',true);})
+      .then(function(){btn.disabled=false;btn.textContent='送信する';});
+  });
 })();
 </script>
 <script>
