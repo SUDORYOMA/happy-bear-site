@@ -17,7 +17,8 @@ window.HB_HOMES = [
    "第2ベアーハウスがお隣り"
   ],
   "rent": "57,000円",
-  "food": "38,000円"
+  "food": "38,000円",
+  "all_year": true
  },
  {
   "slug": "bearhouse-2",
@@ -36,7 +37,8 @@ window.HB_HOMES = [
    "ベアーハウスがお隣り"
   ],
   "rent": "57,000円",
-  "food": "30,000円"
+  "food": "30,000円",
+  "all_year": false
  },
  {
   "slug": "subaru",
@@ -53,7 +55,8 @@ window.HB_HOMES = [
    "駐輪スペースあり"
   ],
   "rent": "42,000円",
-  "food": "30,000円"
+  "food": "30,000円",
+  "all_year": false
  },
  {
   "slug": "nanahoshi",
@@ -71,7 +74,8 @@ window.HB_HOMES = [
    "グループホーム志おんと同じ建物"
   ],
   "rent": "55,000円",
-  "food": "30,000円"
+  "food": "30,000円",
+  "all_year": false
  },
  {
   "slug": "shion",
@@ -89,7 +93,8 @@ window.HB_HOMES = [
    "グループホーム七星と同じ建物"
   ],
   "rent": "55,000円",
-  "food": "38,000円"
+  "food": "38,000円",
+  "all_year": true
  },
  {
   "slug": "ten",
@@ -106,7 +111,8 @@ window.HB_HOMES = [
    "駐輪スペースあり"
   ],
   "rent": "37,500〜43,000円",
-  "food": "25,000円"
+  "food": "25,000円",
+  "all_year": false
  },
  {
   "slug": "shiinoki",
@@ -124,7 +130,8 @@ window.HB_HOMES = [
    "池袋近く外出に便利"
   ],
   "rent": "57,000円",
-  "food": "30,000円"
+  "food": "30,000円",
+  "all_year": false
  },
  {
   "slug": "maplehome",
@@ -141,7 +148,8 @@ window.HB_HOMES = [
    "池袋近く外出に便利"
   ],
   "rent": "57,000円",
-  "food": "30,000円"
+  "food": "30,000円",
+  "all_year": false
  },
  {
   "slug": "chihaya",
@@ -158,7 +166,8 @@ window.HB_HOMES = [
    "池袋近く外出に便利"
   ],
   "rent": "43,000円",
-  "food": "30,000円"
+  "food": "30,000円",
+  "all_year": true
  },
  {
   "slug": "aozora",
@@ -175,7 +184,8 @@ window.HB_HOMES = [
    "池袋近く外出に便利"
   ],
   "rent": "38,000〜50,000円",
-  "food": "30,000円"
+  "food": "30,000円",
+  "all_year": false
  }
 ];
 window.HB_COMMON_FEE = [["日用品費", "5,000円"], ["水道光熱費", "15,000円"]];

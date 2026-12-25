@@ -463,7 +463,7 @@ body.hm-lock{overflow:hidden}
 <div style="line-height: 1.5"><div style="font-weight: 900">NPO法人ハッピーベア</div><div style="font-size: 12px">共同生活援助事業・相談支援事業</div></div>
 </div>
 <nav aria-label="フッター" style="display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px">
-<a href="#homes" style="color: #fff">事業所紹介</a><a href="recruit.html" style="color: #fff">求人情報</a><a href="blog.html" style="color: #fff">お知らせ</a><a href="company.html" style="color: #fff">法人情報</a><a href="#contact" style="color: #fff">お問い合わせ</a>
+<a href="#homes" style="color: #fff">ホーム紹介</a><a href="recruit.html" style="color: #fff">求人情報</a><a href="blog.html" style="color: #fff">お知らせ</a><a href="company.html" style="color: #fff">法人情報</a><a href="#contact" style="color: #fff">お問い合わせ</a>
 </nav>
 </div>
 <p class="wrap" style="margin: 20px auto 0; font-size: 11px; opacity: 0.85">Copyright © NPO法人ハッピーベア All Rights Reserved.</p>
@@ -516,7 +516,7 @@ body.hm-lock{overflow:hidden}
     return '<section class="hm-slide" aria-label="'+esc(h.name)+'">'+
       '<img class="hm-photo" src="assets/img/'+esc(h.img)+'" alt="'+esc(h.name)+'の外観">'+
       '<div class="hm-tags"><span style="'+sexC+'">'+esc(h.sex)+'向け</span><span style="background:#F3ECE4;color:#6E5545">'+esc(h.place)+'</span><span style="background:#F3ECE4;color:#6E5545">定員4名</span></div>'+
-      '<h3 class="hm-name">'+esc(h.name)+'</h3>'+
+      '<h3 class="hm-name">'+esc(h.name)+(h.all_year?'<span style="font-size:14px;white-space:nowrap">（365日対応）</span>':'')+'</h3>'+
       '<p class="hm-access">'+esc(h.access)+'</p>'+
       '<a class="hm-ask" href="#contact" data-inquiry="vacancy" data-hm-close>空き状況を問い合わせる<span aria-hidden="true">→</span></a>'+
       '<ul class="hm-feats">'+f+'</ul>'+fee+
