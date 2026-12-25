@@ -319,7 +319,7 @@ rows = ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in gai)
 hist = [('2011年9月', '法人格を取得'), ('2012年2月', '「ちは家」開所'), ('2012年4月', 'NPO法人木の実の会から独立し、複数（ベアーハウス、第2ベアーハウス、北陽寮、ケアホーム昴）のホームを引き継ぐ'),
         ('2012年7月', '「ケアホーム青空」開所'), ('2013年2月', '「グループホーム七星」開所'), ('2014年1月', '石川支部を設立（2021年10月解散）、「ケアホームたんぽぽ」開所（2021年10月閉所）'),
         ('2014年10月', '「メープルホーム」開所'), ('2015年7月', '「グループホームてん」開所'), ('2015年9月', '「グループホームしいの木」開所'),
-        ('2023年4月', '「グループホーム志おん」開所'), ('2024年4月', '「はすね相談支援センター」開所（相談支援事業）'), ('2026年10月', '「北陽寮」閉所')]
+        ('2023年4月', '「グループホーム志おん」開所'), ('2024年4月', '「はすね相談支援センター」開所（相談支援事業）'), ('2026年9月', '「北陽寮」閉所')]
 cols = ['#E886AE', '#82C8CE', '#A08674']
 tl = ''.join(f'<li style="position: relative; padding: 0 0 18px 18px"><span aria-hidden="true" style="position: absolute; left: -9px; top: 7px; width: 16px; height: 16px; border-radius: 50%; background: {cols[i % 3]}; border: 3px solid #fff"></span><b style="display: block; color: #6E5545; font-size: 13px">{y}</b>{e}</li>' for i, (y, e) in enumerate(hist))
 body = f'''<section style="position: relative; overflow: hidden; background: #E6F4F5; padding: 32px 0 84px">
